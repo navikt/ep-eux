@@ -3,6 +3,7 @@ package no.nav.eessi.pensjon.eux.model.sed
 import com.fasterxml.jackson.annotation.JsonIgnore
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties
 import com.fasterxml.jackson.annotation.JsonInclude
+import com.fasterxml.jackson.annotation.JsonProperty
 import com.fasterxml.jackson.annotation.JsonValue
 import java.time.LocalDate
 import java.time.LocalDateTime
@@ -112,7 +113,9 @@ data class YtelserItem(
 	val mottasbasertpaa: String? = null,
 	val annenytelse: String? = null,
 	//Dette feltet finnes KUN i P2200
-	val mottasbasertpaaitem: List<MottasbasertpaaItem>? = null,
+	@JsonProperty("mottasbasertpaaitem")
+	@Deprecated("burde endre eux-rina-api til mottasbasertpaaliste")
+	val mottasbasertpaaliste: List<MottasbasertpaaItem>? = null,
 	val ytelse: String? = null,
 	val startdatoretttilytelse: String? = null,
 	val sluttdatoutbetaling: String? = null,
@@ -256,4 +259,3 @@ data class Periode(
         val tom: String? = null,
 		val extra: String? = null
 )
-
