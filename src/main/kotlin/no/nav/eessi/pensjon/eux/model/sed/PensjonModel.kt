@@ -112,10 +112,7 @@ data class YtelserItem(
 	val startdatoutbetaling: String? = null,
 	val mottasbasertpaa: String? = null,
 	val annenytelse: String? = null,
-	//Dette feltet finnes KUN i P2200
-	@JsonProperty("mottasbasertpaaitem")
-	@Deprecated("burde endre eux-rina-api til mottasbasertpaaliste")
-	val mottasbasertpaaliste: List<MottasbasertpaaItem>? = null,
+	val mottasbasertpaaitem: List<MottasbasertpaaItem>? = null,
 	val ytelse: String? = null,
 	val startdatoretttilytelse: String? = null,
 	val sluttdatoutbetaling: String? = null,

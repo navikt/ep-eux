@@ -342,8 +342,8 @@ class P2200HelMappetTest {
         val pensjonYtelserSecondBeloep = pensjonYtelserSecond?.beloep
         val pensjonYtelserFirstInstitusjon = pensjonYtelserFirst?.institusjon
         val pensjonYtelserSecondInstitusjon = pensjonYtelserSecond?.institusjon
-        val pensjonYtelserFirstMottasbasertpaaitem = pensjonYtelserFirst?.mottasbasertpaaliste
-        val pensjonYtelserSecondMottasbasertpaaitem = pensjonYtelserSecond?.mottasbasertpaaliste
+        val pensjonYtelserFirstMottasbasertpaaitem = pensjonYtelserFirst?.mottasbasertpaaitem
+        val pensjonYtelserSecondMottasbasertpaaitem = pensjonYtelserSecond?.mottasbasertpaaitem
         val pensjonYtelserFirstBeloepFirst = pensjonYtelserFirstBeloep?.getOrNull(0)
         val pensjonYtelserSecondBeloepFirst = pensjonYtelserSecondBeloep?.getOrNull(0)
         val pensjonYtelserFirstBeloepSecond = pensjonYtelserFirstBeloep?.getOrNull(1)
