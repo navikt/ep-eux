@@ -1,5 +1,7 @@
 package no.nav.eessi.pensjon.eux.model.sed
 
+import com.fasterxml.jackson.annotation.JsonInclude
+
 class P6000Pensjon(
     override val gjenlevende: Bruker? = null,
     val reduksjon: List<ReduksjonItem>? = null,
@@ -17,7 +19,9 @@ data class AndreinstitusjonerItem(
     val bygningsnavn: String? = null,
     val land: String? = null,
     val region: String? = null,
-    val poststed: String? = null
+    val poststed: String? = null,
+    @get:JsonInclude(JsonInclude.Include.NON_NULL)
+    val landkode: String? = null // ISO3; eux-rina-api converts it to land (ISO2) on write
 )
 
 data class Tilleggsinformasjon(
@@ -64,6 +68,8 @@ data class AnnenItem(
 
 data class InstitusjonsadresseItem(
     val land: String? = null,
+    @get:JsonInclude(JsonInclude.Include.NON_NULL)
+    val landkode: String? = null // ISO3; eux-rina-api converts it to land (ISO2) on write
 )
 
 data class Opphoer(

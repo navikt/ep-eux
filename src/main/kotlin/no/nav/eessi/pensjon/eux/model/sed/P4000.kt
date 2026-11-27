@@ -1,5 +1,6 @@
 package no.nav.eessi.pensjon.eux.model.sed
 
+import com.fasterxml.jackson.annotation.JsonInclude
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties
 import com.fasterxml.jackson.annotation.JsonProperty
 import no.nav.eessi.pensjon.eux.model.SedType
@@ -59,7 +60,9 @@ data class InformasjonBarn(
     val fornavn: String? = null,
     val land: String? = null,
     val etternavn: String? = null,
-    val foedseldato: String? = null
+    val foedseldato: String? = null,
+    @get:JsonInclude(JsonInclude.Include.NON_NULL)
+    val landkode: String? = null // ISO3; eux-rina-api converts it to land (ISO2) on write
 )
 
 data class StandardItem(
@@ -68,5 +71,7 @@ data class StandardItem(
     val periode: TrygdeTidPeriode? = null,
     val usikkerDatoIndikator: String? = null,
     val navnPaaInstitusjon: String? = null,
-    val typePeriode: String? = null
+    val typePeriode: String? = null,
+    @get:JsonInclude(JsonInclude.Include.NON_NULL)
+    val landkode: String? = null // ISO3; eux-rina-api converts it to land (ISO2) on write
 )

@@ -1,5 +1,6 @@
 package no.nav.eessi.pensjon.eux.model.sed
 
+import com.fasterxml.jackson.annotation.JsonInclude
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties
 
 
@@ -40,7 +41,9 @@ data class MedlemskapItem(
     val beregning: String? = null,
     val informasjonskalkulering: String? = null,
     val periode: Periode? = null,
-    val enkeltkrav: KravtypeItem? = null
+    val enkeltkrav: KravtypeItem? = null,
+    @get:JsonInclude(JsonInclude.Include.NON_NULL)
+    val landkode: String? = null // ISO3; eux-rina-api converts it to land (ISO2) on write
 )
 
 data class Dager(

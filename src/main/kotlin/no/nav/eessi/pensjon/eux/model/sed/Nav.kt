@@ -252,7 +252,9 @@ enum class SivilstandRina {
 }
 
 data class StatsborgerskapItem(
-        val land: String? = null
+        val land: String? = null,
+        @get:JsonInclude(JsonInclude.Include.NON_NULL)
+        val landkode: String? = null // ISO3; eux-rina-api converts it to land (ISO2) on write
 )
 
 data class ArbeidsforholdItem(
@@ -280,7 +282,9 @@ data class PinItem(
         val identifikator: String? = null,  //rename? f.eks personnummer
         val land: String? = null,
         //P2000, P2100, P2200
-        val institusjon: Institusjon? = null
+        val institusjon: Institusjon? = null,
+        @get:JsonInclude(JsonInclude.Include.NON_NULL)
+        val landkode: String? = null // ISO3; eux-rina-api converts it to land (ISO2) on write
 )
 
 @JsonIgnoreProperties(ignoreUnknown = true)
@@ -297,13 +301,17 @@ data class Adresse(
         val postadresse: String? = null,
         val startdato: String? = null,
         val type: String? = null,
-        val annen: String? = null
+        val annen: String? = null,
+        @get:JsonInclude(JsonInclude.Include.NON_NULL)
+        val landkode: String? = null // ISO3; eux-rina-api converts it to land (ISO2) on write
 )
 
 data class Foedested(
         val by: String? = null,
         val land: String? = null,
-        val region: String? = null
+        val region: String? = null,
+        @get:JsonInclude(JsonInclude.Include.NON_NULL)
+        val landkode: String? = null // ISO3; eux-rina-api converts it to land (ISO2) on write
 )
 
 @JsonInclude(JsonInclude.Include.NON_NULL)
@@ -311,5 +319,7 @@ data class EessisakItem(
         val institusjonsid: String? = null,
         val institusjonsnavn: String? = null,
         val saksnummer: String? = null,
-        val land: String? = null
+        val land: String? = null,
+        @get:JsonInclude(JsonInclude.Include.NON_NULL)
+        val landkode: String? = null // ISO3; eux-rina-api converts it to land (ISO2) on write
 )

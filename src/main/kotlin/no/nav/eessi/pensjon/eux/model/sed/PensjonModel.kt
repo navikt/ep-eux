@@ -67,7 +67,9 @@ data class Utsettelse(
 	val institusjonsid: String? = null,
 	val land: String? = null,
 	val institusjon: Institusjon? = null,
-	val tildato: String? = null
+	val tildato: String? = null,
+	@get:JsonInclude(JsonInclude.Include.NON_NULL)
+	val landkode: String? = null // ISO3; eux-rina-api converts it to land (ISO2) on write
 )
 
 //P2200
@@ -100,7 +102,9 @@ data class Institusjon(
         val land: String? = null,
 		val personNr: String? = null,
 		val pin: String? = null,
-        val utstedelsesDato: String? = null  //4.1.4.
+        val utstedelsesDato: String? = null,  //4.1.4.
+        @get:JsonInclude(JsonInclude.Include.NON_NULL)
+        val landkode: String? = null // ISO3; eux-rina-api converts it to land (ISO2) on write
 )
 
 //P2000 - P2200 - P7000
