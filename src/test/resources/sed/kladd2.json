@@ -1,0 +1,220 @@
+{
+  "P7000" : {
+    "ClaimantSurvivorPension" : {
+      "AdditionalInformationPerson" : {
+        "Address" : {
+          "buildingName" : "æøå3",
+          "postalCode" : "æøå4",
+          "region" : "æøå5",
+          "street" : "æøå6",
+          "country" : {
+            "value" : [ "AT" ]
+          },
+          "town" : "æøå7"
+        },
+        "AdditionalInformationPerson" : {
+          "nationality" : {
+            "value" : [ "AT" ]
+          },
+          "previousFamilyName" : "æøå1",
+          "previousForename" : "æøå2"
+        }
+      },
+      "PersonIdentification" : {
+        "IfPINNotProvidedForEveryInstitutionPleaseProvide" : {
+          "forenameFather" : "æøå11",
+          "PlaceBirth" : {
+            "town" : "æøå9",
+            "country" : {
+              "value" : [ "AT" ]
+            },
+            "region" : "æøå8"
+          },
+          "fatherFamilyNameAtBirth" : "æøå10",
+          "forenameMother" : "æøå12",
+          "motherFamilyNameAtBirth" : "æøå13"
+        },
+        "familyNameAtBirth" : "æøå18",
+        "PINPersonInEachInstitution" : {
+          "PersonalIdentificationNumber" : [ {
+            "personalIdentificationNumber" : "æøå16",
+            "sector" : {
+              "value" : [ "01" ]
+            },
+            "Institution" : {
+              "institutionName" : "æøå15",
+              "institutionID" : "æøå14"
+            },
+            "country" : {
+              "value" : [ "AT" ]
+            }
+          } ]
+        },
+        "dateBirth" : "2001-01-01",
+        "forename" : "æøå19",
+        "sex" : {
+          "value" : [ "01" ]
+        },
+        "forenameAtBirth" : "æøå20",
+        "familyName" : "æøå17"
+      }
+    },
+    "PensionRejected" : {
+      "RejectedPensionDecision" : [ {
+        "InformationRightAReview" : {
+          "WhereAddressReview" : [ {
+            "whereAddressReview" : "æøå52"
+          } ],
+          "timeLimitsForReview" : "æøå53"
+        },
+        "dateWhenDecisionIssuedStatedDecision" : "2007-01-01",
+        "Institution" : {
+          "Institution" : {
+            "personalIdentificationNumber" : "æøå56",
+            "Institution" : {
+              "institutionName" : "æøå55",
+              "institutionID" : "æøå54"
+            },
+            "sector" : {
+              "value" : [ "01" ]
+            },
+            "country" : {
+              "value" : [ "AT" ]
+            }
+          },
+          "caseNumber" : "æøå57"
+        },
+        "rejectionReasons" : {
+          "value" : [ "01" ]
+        },
+        "typePension" : {
+          "value" : [ "01" ]
+        }
+      } ]
+    },
+    "InsuredPerson" : {
+      "AdditionalInformationPerson" : {
+        "AdditionalInformationPerson" : {
+          "nationality" : {
+            "value" : [ "AT" ]
+          },
+          "previousForename" : "æøå22",
+          "previousFamilyName" : "æøå21"
+        },
+        "Address" : {
+          "country" : {
+            "value" : [ "AT" ]
+          },
+          "postalCode" : "æøå24",
+          "street" : "æøå26",
+          "town" : "æøå27",
+          "region" : "æøå25",
+          "buildingName" : "æøå23"
+        }
+      },
+      "PersonIdentification" : {
+        "IfPINNotProvidedForEveryInstitutionPleaseProvide" : {
+          "PlaceBirth" : {
+            "country" : {
+              "value" : [ "AT" ]
+            },
+            "region" : "æøå28",
+            "town" : "æøå29"
+          },
+          "fatherFamilyNameAtBirth" : "æøå30",
+          "motherFamilyNameAtBirth" : "æøå33",
+          "forenameMother" : "æøå32",
+          "forenameFather" : "æøå31"
+        },
+        "PINPersonInEachInstitution" : {
+          "PersonalIdentificationNumber" : [ {
+            "Institution" : {
+              "institutionID" : "æøå34",
+              "institutionName" : "æøå35"
+            },
+            "country" : {
+              "value" : [ "AT" ]
+            },
+            "sector" : {
+              "value" : [ "01" ]
+            },
+            "personalIdentificationNumber" : "æøå36"
+          } ]
+        },
+        "forenameAtBirth" : "æøå40",
+        "forename" : "æøå39",
+        "familyNameAtBirth" : "æøå38",
+        "dateBirth" : "2002-01-01",
+        "familyName" : "æøå37",
+        "sex" : {
+          "value" : [ "01" ]
+        }
+      }
+    },
+    "PensionAwarded" : {
+      "AwardedPensionDecision" : [ {
+        "Institution" : {
+          "Institution" : {
+            "Institution" : {
+              "institutionName" : "æøå49",
+              "institutionID" : "æøå48"
+            },
+            "country" : {
+              "value" : [ "AT" ]
+            },
+            "personalIdentificationNumber" : "æøå50",
+            "sector" : {
+              "value" : [ "01" ]
+            }
+          },
+          "caseNumber" : "æøå51"
+        },
+        "startDatePensionRight" : "2006-01-01",
+        "DetailsPensionPaymentPeriods" : [ {
+          "currency" : {
+            "value" : [ "EUR" ]
+          },
+          "PleaseFillInFollowingIfPaymentFrequencyOther" : {
+            "otherPaymentFrequency" : "æøå44"
+          },
+          "paymentFrequency" : {
+            "value" : [ "01" ]
+          },
+          "payableFrom" : "2003-01-01",
+          "grossAmountPension" : "æøå45"
+        } ],
+        "InformationRightAReview" : {
+          "WhereAddressReview" : [ {
+            "whereAddressReview" : "æøå46"
+          } ],
+          "timeLimitsForReview" : "æøå47"
+        },
+        "typePension" : {
+          "value" : [ "01" ]
+        },
+        "pensionAwarded" : {
+          "value" : [ "01" ]
+        },
+        "dateWhenDecisionIssuedStatedDecision" : "2005-01-01",
+        "pensionHasBeenReducedInViewOf" : {
+          "value" : [ "01" ]
+        }
+      } ]
+    },
+    "LocalCaseNumbers" : {
+      "LocalCaseNumber" : [ {
+        "caseNumber" : "æøå43",
+        "Institution" : {
+          "institutionID" : "æøå41",
+          "institutionName" : "æøå42"
+        },
+        "country" : {
+          "value" : [ "AT" ]
+        }
+      } ]
+    },
+    "SummaryNoteHasBeenMailed" : {
+      "date" : "2008-01-01"
+    }
+  }
+}

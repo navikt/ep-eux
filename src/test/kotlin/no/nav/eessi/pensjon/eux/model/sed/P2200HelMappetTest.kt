@@ -342,16 +342,16 @@ class P2200HelMappetTest {
         val pensjonYtelserSecondBeloep = pensjonYtelserSecond?.beloep
         val pensjonYtelserFirstInstitusjon = pensjonYtelserFirst?.institusjon
         val pensjonYtelserSecondInstitusjon = pensjonYtelserSecond?.institusjon
-        val pensjonYtelserFirstMottasbasertpaaitem = pensjonYtelserFirst?.mottasbasertpaaitem
-        val pensjonYtelserSecondMottasbasertpaaitem = pensjonYtelserSecond?.mottasbasertpaaitem
+        val  pensjonYtelserFirstbasertPaaitem = pensjonYtelserFirst?.basertPaa
+        val pensjonYtelserSecondBasertPaa = pensjonYtelserSecond?.basertPaa
         val pensjonYtelserFirstBeloepFirst = pensjonYtelserFirstBeloep?.getOrNull(0)
         val pensjonYtelserSecondBeloepFirst = pensjonYtelserSecondBeloep?.getOrNull(0)
         val pensjonYtelserFirstBeloepSecond = pensjonYtelserFirstBeloep?.getOrNull(1)
         val pensjonYtelserSecondBeloepSecond = pensjonYtelserSecondBeloep?.getOrNull(1)
-        val pensjonYtelserFirstMottasbasertpaaitemFirst = pensjonYtelserFirstMottasbasertpaaitem?.getOrNull(0)
-        val pensjonYtelserSecondMottasbasertpaaitemFirst = pensjonYtelserSecondMottasbasertpaaitem?.getOrNull(0)
-        val pensjonYtelserFirstMottasbasertpaaitemSecond = pensjonYtelserFirstMottasbasertpaaitem?.getOrNull(1)
-        val pensjonYtelserSecondMottasbasertpaaitemSecond = pensjonYtelserSecondMottasbasertpaaitem?.getOrNull(1)
+        val pensjonYtelserFirstBasertPaaFirst = pensjonYtelserFirstbasertPaaitem?.getOrNull(0)
+        val pensjonYtelserSecondBasertPaaFirst = pensjonYtelserSecondBasertPaa?.getOrNull(0)
+        val pensjonYtelserFirstBasertPaaSecond = pensjonYtelserFirstbasertPaaitem?.getOrNull(1)
+        val pensjonYtelserSecondBasertPaaSecond = pensjonYtelserSecondBasertPaa?.getOrNull(1)
 
         // 4.1.1 benefits (entry 1)
         // Mapping: $pensjon.ytelser[x].ytelse -> P2200.InsuredPersonBenefitDetails.BenefitDetails[x].benefits.value[x]
@@ -430,14 +430,13 @@ class P2200HelMappetTest {
         // Mapping: $pensjon.ytelser[x].startdatoretttilytelse -> P2200.InsuredPersonBenefitDetails.BenefitDetails[x].startDateEntitlementBenefits
         assertEquals("2021-01-02", pensjonYtelserSecond?.startdatoretttilytelse, "4.1.7 pensjon.ytelser.1.startdatoretttilytelse")
         // 4.1.8 End date of entitlement (entry 1)
-        //TODO 4.1.8 Fix both entitlement-end-date ACL source names to sluttdatorettilutbetaling.
+        //TODO: 4.1.8 Fix the v4.4 entitlement-end-date ACL source to sluttdatorettilutbetaling.
         // Mapping (ACL v4.4, unresolved): $pensjon.ytelser[x].sluttdatoRettTilUtbetaling -> P2200.InsuredPersonBenefitDetails.BenefitDetails[x].endDateEntitlementBenefits
-        // Mapping (ACL v4.5, unresolved): $pensjon.ytelser[x].sluttdatoUtbetaling -> P2200.InsuredPersonBenefitDetails.BenefitDetails[x].endDateEntitlementBenefits
-        // Model-only assertion: $pensjon.ytelser[x].sluttdatorettilutbetaling; no matching ACL source in either version.
+        // Mapping (ACL v4.5): $pensjon.ytelser[x].sluttdatorettilutbetaling -> P2200.InsuredPersonBenefitDetails.BenefitDetails[x].endDateEntitlementBenefits
         assertEquals("2020-03-02", pensjonYtelserFirst?.sluttdatorettilutbetaling, "4.1.8 pensjon.ytelser.0.sluttdatorettilutbetaling")
         // 4.1.8 End date of entitlement (entry 2)
-        //TODO 4.1.8 Fix both entitlement-end-date ACL source names to sluttdatorettilutbetaling.
-        // Model-only assertion: $pensjon.ytelser[x].sluttdatorettilutbetaling; no matching ACL source in either version.
+        //TODO: 4.1.8 Fix the v4.4 entitlement-end-date ACL source to sluttdatorettilutbetaling.
+        // Mapping (ACL v4.5): $pensjon.ytelser[x].sluttdatorettilutbetaling -> P2200.InsuredPersonBenefitDetails.BenefitDetails[x].endDateEntitlementBenefits
         assertEquals("2021-03-02", pensjonYtelserSecond?.sluttdatorettilutbetaling, "4.1.8 pensjon.ytelser.1.sluttdatorettilutbetaling")
         // 4.1.9.1 amount (entry 1)
         // Mapping: $pensjon.ytelser[x].beloep[x].beloep -> P2200.InsuredPersonBenefitDetails.BenefitDetails[x].Amount[x].amount
@@ -500,47 +499,47 @@ class P2200HelMappetTest {
         // Mapping: $pensjon.ytelser[x].beloep[x].annenbetalingshyppighetytelse -> P2200.InsuredPersonBenefitDetails.BenefitDetails[x].Amount[x].PleaseFillInFollowingIfPaymentFrequencyOther.otherPaymentFrequency
         assertEquals("4.1.9.5.1 Test other Payment Frequency 4", pensjonYtelserSecondBeloepSecond?.annenbetalingshyppighetytelse, "4.1.9.5.1 pensjon.ytelser.1.beloep.1.annenbetalingshyppighetytelse")
         // 4.1.10.1 the Pension Received Based On (entry 1)
-        // Mapping: $pensjon.ytelser[x].mottasbasertpaa -> P2200.InsuredPersonBenefitDetails.BenefitDetails[x].ThePensionReceivedBasedOn[x].thePensionReceivedBasedOn.value[x]
-        assertEquals("01", pensjonYtelserFirst?.mottasbasertpaa, "4.1.10.1 pensjon.ytelser.0.mottasbasertpaa")
+        // Mapping: $pensjon.ytelser[x].basertPaa -> P2200.InsuredPersonBenefitDetails.BenefitDetails[x].ThePensionReceivedBasedOn[x].thePensionReceivedBasedOn.value[x]
+        assertEquals("01", pensjonYtelserFirst?.botidEllerArbeid, "4.1.10.1 pensjon.ytelser.0.basertPaa")
         // 4.1.10.1 the Pension Received Based On (entry 2)
-        // Mapping: $pensjon.ytelser[x].mottasbasertpaa -> P2200.InsuredPersonBenefitDetails.BenefitDetails[x].ThePensionReceivedBasedOn[x].thePensionReceivedBasedOn.value[x]
-        assertEquals("02", pensjonYtelserSecond?.mottasbasertpaa, "4.1.10.1 pensjon.ytelser.1.mottasbasertpaa")
+        // Mapping: $pensjon.ytelser[x].basertPaa -> P2200.InsuredPersonBenefitDetails.BenefitDetails[x].ThePensionReceivedBasedOn[x].thePensionReceivedBasedOn.value[x]
+        assertEquals("02", pensjonYtelserSecond?.botidEllerArbeid, "4.1.10.1 pensjon.ytelser.1.basertPaa")
         // 4.1.10.1 the Pension Received Based On (entry 1)
-        // Mapping: $pensjon.ytelser[x].mottasbasertpaaitem[x].mottasbasertpaa -> P2200.InsuredPersonBenefitDetails.BenefitDetails[x].ThePensionReceivedBasedOn[x].thePensionReceivedBasedOn.value[x]
-        assertEquals("02", pensjonYtelserFirstMottasbasertpaaitemFirst?.mottasbasertpaa, "4.1.10.1 pensjon.ytelser.0.mottasbasertpaaitem.0.mottasbasertpaa")
+        // Mapping: $pensjon.ytelser[x].basertPaaitem[x].basertPaa -> P2200.InsuredPersonBenefitDetails.BenefitDetails[x].ThePensionReceivedBasedOn[x].thePensionReceivedBasedOn.value[x]
+        assertEquals("02", pensjonYtelserFirstBasertPaaFirst?.botidEllerArbeid, "4.1.10.1 pensjon.ytelser.0.basertPaaitem.0.basertPaa")
         // 4.1.10.1 the Pension Received Based On (entry 2)
-        // Mapping: $pensjon.ytelser[x].mottasbasertpaaitem[x].mottasbasertpaa -> P2200.InsuredPersonBenefitDetails.BenefitDetails[x].ThePensionReceivedBasedOn[x].thePensionReceivedBasedOn.value[x]
-        assertEquals("01", pensjonYtelserSecondMottasbasertpaaitemFirst?.mottasbasertpaa, "4.1.10.1 pensjon.ytelser.1.mottasbasertpaaitem.0.mottasbasertpaa")
+        // Mapping: $pensjon.ytelser[x].basertPaaList[x].basertPaa -> P2200.InsuredPersonBenefitDetails.BenefitDetails[x].ThePensionReceivedBasedOn[x].thePensionReceivedBasedOn.value[x]
+        assertEquals("01", pensjonYtelserSecondBasertPaaFirst?.botidEllerArbeid, "4.1.10.1 pensjon.ytelser.1.basertPaaitem.0.basertPaa")
         // 4.1.10.1 the Pension Received Based On (entry 3)
-        // Mapping: $pensjon.ytelser[x].mottasbasertpaaitem[x].mottasbasertpaa -> P2200.InsuredPersonBenefitDetails.BenefitDetails[x].ThePensionReceivedBasedOn[x].thePensionReceivedBasedOn.value[x]
-        assertEquals("01", pensjonYtelserFirstMottasbasertpaaitemSecond?.mottasbasertpaa, "4.1.10.1 pensjon.ytelser.0.mottasbasertpaaitem.1.mottasbasertpaa")
+        // Mapping: $pensjon.ytelser[x].basertPaaList[x].basertPaa -> P2200.InsuredPersonBenefitDetails.BenefitDetails[x].ThePensionReceivedBasedOn[x].thePensionReceivedBasedOn.value[x]
+        assertEquals("01", pensjonYtelserFirstBasertPaaSecond?.botidEllerArbeid, "4.1.10.1 pensjon.ytelser.0.basertPaaitem.1.basertPaa")
         // 4.1.10.1 the Pension Received Based On (entry 4)
-        // Mapping: $pensjon.ytelser[x].mottasbasertpaaitem[x].mottasbasertpaa -> P2200.InsuredPersonBenefitDetails.BenefitDetails[x].ThePensionReceivedBasedOn[x].thePensionReceivedBasedOn.value[x]
-        assertEquals("02", pensjonYtelserSecondMottasbasertpaaitemSecond?.mottasbasertpaa, "4.1.10.1 pensjon.ytelser.1.mottasbasertpaaitem.1.mottasbasertpaa")
+        // Mapping: $pensjon.ytelser[x].basertPaaList[x].basertPaa -> P2200.InsuredPersonBenefitDetails.BenefitDetails[x].ThePensionReceivedBasedOn[x].thePensionReceivedBasedOn.value[x]
+        assertEquals("02", pensjonYtelserSecondBasertPaaSecond?.botidEllerArbeid, "4.1.10.1 pensjon.ytelser.1.basertPaaitem.1.basertPaa")
         // 4.1.10.2 total Gross Amount Residence Based Pension (entry 1)
-        // Mapping: $pensjon.ytelser[x].mottasbasertpaaitem[x].totalbruttobeloepbostedsbasert -> P2200.InsuredPersonBenefitDetails.BenefitDetails[x].ThePensionReceivedBasedOn[x].totalGrossAmountResidenceBasedPension
-        assertEquals("1000.50", pensjonYtelserFirstMottasbasertpaaitemFirst?.totalbruttobeloepbostedsbasert, "4.1.10.2 pensjon.ytelser.0.mottasbasertpaaitem.0.totalbruttobeloepbostedsbasert")
+        // Mapping: $pensjon.ytelser[x].basertPaaitem[x].totalbruttobeloepbostedsbasert -> P2200.InsuredPersonBenefitDetails.BenefitDetails[x].ThePensionReceivedBasedOn[x].totalGrossAmountResidenceBasedPension
+        assertEquals("1000.50", pensjonYtelserFirstBasertPaaFirst?.totalBruttobeloepBostedsbasert, "4.1.10.2 pensjon.ytelser.0.basertPaaitem.0.totalbruttobeloepbostedsbasert")
         // 4.1.10.2 total Gross Amount Residence Based Pension (entry 2)
-        // Mapping: $pensjon.ytelser[x].mottasbasertpaaitem[x].totalbruttobeloepbostedsbasert -> P2200.InsuredPersonBenefitDetails.BenefitDetails[x].ThePensionReceivedBasedOn[x].totalGrossAmountResidenceBasedPension
-        assertEquals("1001.50", pensjonYtelserSecondMottasbasertpaaitemFirst?.totalbruttobeloepbostedsbasert, "4.1.10.2 pensjon.ytelser.1.mottasbasertpaaitem.0.totalbruttobeloepbostedsbasert")
+        // Mapping: $pensjon.ytelser[x].basertPaaList[x].totalbruttobeloepbostedsbasert -> P2200.InsuredPersonBenefitDetails.BenefitDetails[x].ThePensionReceivedBasedOn[x].totalGrossAmountResidenceBasedPension
+        assertEquals("1001.50", pensjonYtelserSecondBasertPaaFirst?.totalBruttobeloepBostedsbasert, "4.1.10.2 pensjon.ytelser.1.basertPaaitem.0.totalbruttobeloepbostedsbasert")
         // 4.1.10.2 total Gross Amount Residence Based Pension (entry 3)
-        // Mapping: $pensjon.ytelser[x].mottasbasertpaaitem[x].totalbruttobeloepbostedsbasert -> P2200.InsuredPersonBenefitDetails.BenefitDetails[x].ThePensionReceivedBasedOn[x].totalGrossAmountResidenceBasedPension
-        assertEquals("1002.50", pensjonYtelserFirstMottasbasertpaaitemSecond?.totalbruttobeloepbostedsbasert, "4.1.10.2 pensjon.ytelser.0.mottasbasertpaaitem.1.totalbruttobeloepbostedsbasert")
+        // Mapping: $pensjon.ytelser[x].basertPaaList[x].totalbruttobeloepbostedsbasert -> P2200.InsuredPersonBenefitDetails.BenefitDetails[x].ThePensionReceivedBasedOn[x].totalGrossAmountResidenceBasedPension
+        assertEquals("1002.50", pensjonYtelserFirstBasertPaaSecond?.totalBruttobeloepBostedsbasert, "4.1.10.2 pensjon.ytelser.0.basertPaaitem.1.totalbruttobeloepbostedsbasert")
         // 4.1.10.2 total Gross Amount Residence Based Pension (entry 4)
-        // Mapping: $pensjon.ytelser[x].mottasbasertpaaitem[x].totalbruttobeloepbostedsbasert -> P2200.InsuredPersonBenefitDetails.BenefitDetails[x].ThePensionReceivedBasedOn[x].totalGrossAmountResidenceBasedPension
-        assertEquals("1003.50", pensjonYtelserSecondMottasbasertpaaitemSecond?.totalbruttobeloepbostedsbasert, "4.1.10.2 pensjon.ytelser.1.mottasbasertpaaitem.1.totalbruttobeloepbostedsbasert")
+        // Mapping: $pensjon.ytelser[x].basertPaaList[x].totalbruttobeloepbostedsbasert -> P2200.InsuredPersonBenefitDetails.BenefitDetails[x].ThePensionReceivedBasedOn[x].totalGrossAmountResidenceBasedPension
+        assertEquals("1003.50", pensjonYtelserSecondBasertPaaSecond?.totalBruttobeloepBostedsbasert, "4.1.10.2 pensjon.ytelser.1.basertPaaitem.1.totalbruttobeloepbostedsbasert")
         // 4.1.10.3 total Gross Amount Work Related Pension (entry 1)
-        // Mapping: $pensjon.ytelser[x].mottasbasertpaaitem[x].totalbruttobeloeparbeidsbasert -> P2200.InsuredPersonBenefitDetails.BenefitDetails[x].ThePensionReceivedBasedOn[x].totalGrossAmountWorkRelatedPension
-        assertEquals("1000.50", pensjonYtelserFirstMottasbasertpaaitemFirst?.totalbruttobeloeparbeidsbasert, "4.1.10.3 pensjon.ytelser.0.mottasbasertpaaitem.0.totalbruttobeloeparbeidsbasert")
+        // Mapping: $pensjon.ytelser[x].basertPaaList[x].totalbruttobeloeparbeidsbasert -> P2200.InsuredPersonBenefitDetails.BenefitDetails[x].ThePensionReceivedBasedOn[x].totalGrossAmountWorkRelatedPension
+        assertEquals("1000.50", pensjonYtelserFirstBasertPaaFirst?.totalBruttobeloepArbeidsbasert, "4.1.10.3 pensjon.ytelser.0.basertPaaitem.0.totalbruttobeloeparbeidsbasert")
         // 4.1.10.3 total Gross Amount Work Related Pension (entry 2)
-        // Mapping: $pensjon.ytelser[x].mottasbasertpaaitem[x].totalbruttobeloeparbeidsbasert -> P2200.InsuredPersonBenefitDetails.BenefitDetails[x].ThePensionReceivedBasedOn[x].totalGrossAmountWorkRelatedPension
-        assertEquals("1001.50", pensjonYtelserSecondMottasbasertpaaitemFirst?.totalbruttobeloeparbeidsbasert, "4.1.10.3 pensjon.ytelser.1.mottasbasertpaaitem.0.totalbruttobeloeparbeidsbasert")
+        // Mapping: $pensjon.ytelser[x].basertPaaList[x].totalbruttobeloeparbeidsbasert -> P2200.InsuredPersonBenefitDetails.BenefitDetails[x].ThePensionReceivedBasedOn[x].totalGrossAmountWorkRelatedPension
+        assertEquals("1001.50", pensjonYtelserSecondBasertPaaFirst?.totalBruttobeloepArbeidsbasert, "4.1.10.3 pensjon.ytelser.1.basertPaaitem.0.totalbruttobeloeparbeidsbasert")
         // 4.1.10.3 total Gross Amount Work Related Pension (entry 3)
-        // Mapping: $pensjon.ytelser[x].mottasbasertpaaitem[x].totalbruttobeloeparbeidsbasert -> P2200.InsuredPersonBenefitDetails.BenefitDetails[x].ThePensionReceivedBasedOn[x].totalGrossAmountWorkRelatedPension
-        assertEquals("1002.50", pensjonYtelserFirstMottasbasertpaaitemSecond?.totalbruttobeloeparbeidsbasert, "4.1.10.3 pensjon.ytelser.0.mottasbasertpaaitem.1.totalbruttobeloeparbeidsbasert")
+        // Mapping: $pensjon.ytelser[x].basertPaaList[x].totalbruttobeloeparbeidsbasert -> P2200.InsuredPersonBenefitDetails.BenefitDetails[x].ThePensionReceivedBasedOn[x].totalGrossAmountWorkRelatedPension
+        assertEquals("1002.50", pensjonYtelserFirstBasertPaaSecond?.totalBruttobeloepArbeidsbasert, "4.1.10.3 pensjon.ytelser.0.basertPaaitem.1.totalbruttobeloeparbeidsbasert")
         // 4.1.10.3 total Gross Amount Work Related Pension (entry 4)
-        // Mapping: $pensjon.ytelser[x].mottasbasertpaaitem[x].totalbruttobeloeparbeidsbasert -> P2200.InsuredPersonBenefitDetails.BenefitDetails[x].ThePensionReceivedBasedOn[x].totalGrossAmountWorkRelatedPension
-        assertEquals("1003.50", pensjonYtelserSecondMottasbasertpaaitemSecond?.totalbruttobeloeparbeidsbasert, "4.1.10.3 pensjon.ytelser.1.mottasbasertpaaitem.1.totalbruttobeloeparbeidsbasert")
+        // Mapping: $pensjon.ytelser[x].basertPaaList[x].totalbruttobeloeparbeidsbasert -> P2200.InsuredPersonBenefitDetails.BenefitDetails[x].ThePensionReceivedBasedOn[x].totalGrossAmountWorkRelatedPension
+        assertEquals("1003.50", pensjonYtelserSecondBasertPaaSecond?.totalBruttobeloepArbeidsbasert, "4.1.10.3 pensjon.ytelser.1.basertPaaitem.1.totalbruttobeloeparbeidsbasert")
     }
 
     @Test

@@ -394,19 +394,19 @@
         "annenytelse": "4.1.2.1 Test other Benefit 1",
         "startdatoutbetaling": "2020-02-02",
         "ytelse": "99",
-        "mottasbasertpaaitem": [
+        "basertPaa": [
           {
-            "totalbruttobeloepbostedsbasert": "1000.50",
-            "totalbruttobeloeparbeidsbasert": "1000.50",
-            "mottasbasertpaa": "02"
+            "totalBruttobeloepBostedsbasert": "1000.50",
+            "totalBruttobeloepArbeidsbasert": "1000.50",
+            "botidEllerArbeid": "02"
           },
           {
-            "totalbruttobeloepbostedsbasert": "1002.50",
-            "totalbruttobeloeparbeidsbasert": "1002.50",
-            "mottasbasertpaa": "01"
+            "totalBruttobeloepBostedsbasert": "1002.50",
+            "totalBruttobeloepArbeidsbasert": "1002.50",
+            "botidEllerArbeid": "01"
           }
         ],
-        "mottasbasertpaa": "01",
+        "botidEllerArbeid": "01",
         "status": "01",
         "sluttdatoutbetaling": "2020-04-02",
         "startdatoretttilytelse": "2020-01-02",
@@ -443,19 +443,19 @@
         "annenytelse": "4.1.2.1 Test other Benefit 2",
         "startdatoutbetaling": "2021-02-02",
         "ytelse": "99",
-        "mottasbasertpaaitem": [
+        "basertPaa": [
           {
-            "totalbruttobeloepbostedsbasert": "1001.50",
-            "totalbruttobeloeparbeidsbasert": "1001.50",
-            "mottasbasertpaa": "01"
+            "totalBruttobeloepBostedsbasert": "1001.50",
+            "totalBruttobeloepArbeidsbasert": "1001.50",
+            "botidEllerArbeid": "01"
           },
           {
-            "totalbruttobeloepbostedsbasert": "1003.50",
-            "totalbruttobeloeparbeidsbasert": "1003.50",
-            "mottasbasertpaa": "02"
+            "totalBruttobeloepBostedsbasert": "1003.50",
+            "totalBruttobeloepArbeidsbasert": "1003.50",
+            "botidEllerArbeid": "02"
           }
         ],
-        "mottasbasertpaa": "02",
+        "botidEllerArbeid": "02",
         "status": "02",
         "sluttdatoutbetaling": "2021-04-02",
         "startdatoretttilytelse": "2021-01-02",

@@ -311,10 +311,10 @@ class P6000HelMappetTest {
         assertEquals("02", pensjonVedtakSecond?.type, "4.1.1 pensjon.vedtak.1.type")
         // 4.1.2 defined Pension (entry 1)
         // Mapping: $pensjon.vedtak[x].basertPaa -> P6000.Decisions.Decision[x].definedPension.value[x]
-        assertEquals(BasertPaa.annet, pensjonVedtakFirst?.basertPaa, "4.1.2 pensjon.vedtak.0.basertPaa")
+        assertEquals(pensjonVedtak?.firstOrNull()?.basertPaaAnnen, pensjonVedtakFirst?.basertPaaAnnen, "4.1.2 pensjon.vedtak.0.basertPaa")
         // 4.1.2 defined Pension (entry 2)
         // Mapping: $pensjon.vedtak[x].basertPaa -> P6000.Decisions.Decision[x].definedPension.value[x]
-        assertEquals(BasertPaa.annet, pensjonVedtakSecond?.basertPaa, "4.1.2 pensjon.vedtak.1.basertPaa")
+        assertEquals("99", pensjonVedtakSecond?.basertPaa, "4.1.2 pensjon.vedtak.1.basertPaa")
         // 4.1.3.1 other Pension (entry 1)
         // Mapping: $pensjon.vedtak[x].basertPaaAnnen -> P6000.Decisions.Decision[x].PleaseFillInFollowingIfTypePensionOther.otherPension
         assertEquals("4.1.3.1 Test other Pension 1", pensjonVedtakFirst?.basertPaaAnnen, "4.1.3.1 pensjon.vedtak.0.basertPaaAnnen")

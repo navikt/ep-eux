@@ -233,9 +233,10 @@
   "pensjon": {
     "ytelser": [
       {
-        "totalbruttobeloeparbeidsbasert": "200",
+      "basertPaa": [{}],
+        "totalBruttobeloepArbeidsbasert": "200",
         "startdatoutbetaling": "2020-01-01",
-        "mottasbasertpaa": "botid",
+        "botidEllerArbeid": "botid",
         "ytelse": "10",
         "startdatoretttilytelse": "2023-01-01",
         "beloep": [
@@ -247,7 +248,7 @@
           }
         ],
         "status": "03",
-        "totalbruttobeloepbostedsbasert": "300"
+        "totalBruttobeloepBostedsbasert": "300"
       }
     ],
     "forespurtstartdato": "2020-01-01",

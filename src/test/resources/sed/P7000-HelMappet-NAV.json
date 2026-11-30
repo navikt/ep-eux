@@ -1,0 +1,328 @@
+{
+  "sed": "P7000",
+  "sedVer": "4",
+  "sedGVer": "4",
+  "nav": {
+    "bruker": {
+      "person": {
+        "foedested": {
+          "land": "NO",
+          "region": "2.1.8.1.2 Test region 1",
+          "by": "2.1.8.1.1 Test town 1"
+        },
+        "etternavn": "2.1.1 Test family Name 1",
+        "pin": [
+          {
+            "sektor": "pensjoner",
+            "institusjonsid": "2.1.7.1.4.1 Test institution ID 1",
+            "institusjonsnavn": "2.1.7.1.4.2 Test institution Name 1",
+            "land": "NO",
+            "identifikator": "2.1.7.1.2 Test personal Identification Number 1"
+          },
+          {
+            "sektor": "pensjoner",
+            "institusjonsid": "2.1.7.1.4.1 Test institution ID 2",
+            "institusjonsnavn": "2.1.7.1.4.2 Test institution Name 2",
+            "land": "SE",
+            "identifikator": "2.1.7.1.2 Test personal Identification Number 2"
+          }
+        ],
+        "kjoenn": "K",
+        "fornavnvedfoedsel": "2.1.6 Test forename At Birth 1",
+        "fornavn": "2.1.2 Test forename 1",
+        "etternavnvedfoedsel": "2.1.5 Test family Name At Birth 1",
+        "foedselsdato": "2020-01-02",
+        "tidligerefornavn": "2.2.1.3 Test previous Forename 1",
+        "tidligereetternavn": "2.2.1.2 Test previous Family Name 1",
+        "statsborgerskap": [
+          {
+            "land": "NO"
+          },
+          {
+            "land": "SE"
+          }
+        ]
+      },
+      "mor": {
+        "person": {
+          "fornavn": "2.1.8.5 Test forename Mother 1",
+          "etternavnvedfoedsel": "2.1.8.4 Test mother Family Name At Birth 1"
+        }
+      },
+      "far": {
+        "person": {
+          "fornavn": "2.1.8.3 Test forename Father 1",
+          "etternavnvedfoedsel": "2.1.8.2 Test father Family Name At Birth 1"
+        }
+      },
+      "adresse": {
+        "bygning": "2.2.2.2 Test building Name 1",
+        "land": "NO",
+        "gate": "2.2.2.1 Test street 1",
+        "postnummer": "0123",
+        "by": "2.2.2.3 Test town 1",
+        "region": "2.2.2.5 Test region 1"
+      }
+    },
+    "eessisak": [
+      {
+        "institusjonsnavn": "1.1.3.2 Test institution Name 1",
+        "institusjonsid": "1.1.3.1 Test institution ID 1",
+        "saksnummer": "1.1.2 Test case Number 1",
+        "land": "NO"
+      },
+      {
+        "institusjonsnavn": "1.1.3.2 Test institution Name 2",
+        "institusjonsid": "1.1.3.1 Test institution ID 2",
+        "saksnummer": "1.1.2 Test case Number 2",
+        "land": "SE"
+      }
+    ]
+  },
+  "pensjon": {
+    "gjenlevende": {
+      "adresse": {
+        "region": "3.2.2.5 Test region 1",
+        "postnummer": "0123",
+        "bygning": "3.2.2.2 Test building Name 1",
+        "by": "3.2.2.3 Test town 1",
+        "land": "NO",
+        "gate": "3.2.2.1 Test street 1"
+      },
+      "person": {
+        "tidligerefornavn": "3.2.1.3 Test previous Forename 1",
+        "statsborgerskap": [
+          {
+            "land": "NO"
+          },
+          {
+            "land": "SE"
+          }
+        ],
+        "tidligereetternavn": "3.2.1.2 Test previous Family Name 1",
+        "pin": [
+          {
+            "land": "NO",
+            "institusjonsid": "3.1.7.1.4.1 Test institution ID 1",
+            "institusjonsnavn": "3.1.7.1.4.2 Test institution Name 1",
+            "identifikator": "3.1.7.1.2 Test personal Identification Number 1",
+            "institusjon": {
+              "sektor": "pensjoner"
+            }
+          },
+          {
+            "land": "SE",
+            "institusjonsid": "3.1.7.1.4.1 Test institution ID 2",
+            "institusjonsnavn": "3.1.7.1.4.2 Test institution Name 2",
+            "identifikator": "3.1.7.1.2 Test personal Identification Number 2",
+            "institusjon": {
+              "sektor": "pensjoner"
+            }
+          }
+        ],
+        "foedested": {
+          "land": "NO",
+          "by": "3.1.8.1.1 Test town 1",
+          "region": "3.1.8.1.2 Test region 1"
+        },
+        "foedselsdato": "2020-01-02",
+        "kjoenn": "K",
+        "etternavnvedfoedsel": "3.1.5 Test family Name At Birth 1",
+        "etternavn": "3.1.1 Test family Name 1",
+        "fornavn": "3.1.2 Test forename 1",
+        "fornavnvedfoedsel": "3.1.6 Test Forename at birth 1"
+      },
+      "far": {
+        "person": {
+          "etternavnvedfoedsel": "3.1.8.2 Test father Family Name At Birth 1",
+          "fornavn": "3.1.8.3 Test forename Father 1"
+        }
+      },
+      "mor": {
+        "person": {
+          "fornavn": "3.1.8.5 Test forename Mother 1",
+          "etternavnvedfoedsel": "3.1.8.4 Test mother Family Name At Birth 1"
+        }
+      }
+    },
+    "samletVedtak": {
+      "tildeltepensjoner": [
+        {
+          "pensjonType": "01",
+          "institusjon": {
+            "land": "NO",
+            "personNr": "4.1.2.1.2 Test personal identification number 1",
+            "sektor": "pensjoner",
+            "institusjonsid": "4.1.2.1.4.1 Test institution id 1",
+            "institusjonsnavn": "4.1.2.1.4.2 Test institution name 1",
+            "saksnummer": "4.1.2.2 Test case number 1"
+          },
+          "innvilgetPensjon": "01",
+          "vedtaksDato": "2020-01-10",
+          "startdatoPensjonsRettighet": "2020-02-10",
+          "ytelser": [
+            {
+              "startdatoretttilytelse": "2020-03-10",
+              "sluttdatoutbetaling": "2020-04-10",
+              "beloep": [
+                {
+                  "beloepBrutto": "3000.50",
+                  "valuta": "NOK",
+                  "betalingshyppighetytelse": "99",
+                  "utbetalingshyppighetAnnen": "4.1.6.6.1 Test other payment frequency 1-1-1"
+                },
+                {
+                  "beloepBrutto": "3100.50",
+                  "valuta": "SEK",
+                  "betalingshyppighetytelse": "99",
+                  "utbetalingshyppighetAnnen": "4.1.6.6.1 Test other payment frequency 1-1-2"
+                }
+              ]
+            },
+            {
+              "startdatoretttilytelse": "2020-03-11",
+              "sluttdatoutbetaling": "2020-04-11",
+              "beloep": [
+                {
+                  "beloepBrutto": "3200.50",
+                  "valuta": "NOK",
+                  "betalingshyppighetytelse": "99",
+                  "utbetalingshyppighetAnnen": "4.1.6.6.1 Test other payment frequency 1-2-1"
+                },
+                {
+                  "beloepBrutto": "3300.50",
+                  "valuta": "SEK",
+                  "betalingshyppighetytelse": "99",
+                  "utbetalingshyppighetAnnen": "4.1.6.6.1 Test other payment frequency 1-2-2"
+                }
+              ]
+            }
+          ],
+          "reduksjonsGrunn": "01",
+          "revurderingtidsfrist": "4.1.8.1 Test time limits for review 1",
+          "adressatForRevurdering": [
+            {
+              "adressatforrevurdering": "4.1.8.2.1 Test where address review 1-1"
+            },
+            {
+              "adressatforrevurdering": "4.1.8.2.1 Test where address review 1-2"
+            }
+          ]
+        },
+        {
+          "pensjonType": "02",
+          "institusjon": {
+            "land": "SE",
+            "personNr": "4.1.2.1.2 Test personal identification number 2",
+            "sektor": "alle",
+            "institusjonsid": "4.1.2.1.4.1 Test institution id 2",
+            "institusjonsnavn": "4.1.2.1.4.2 Test institution name 2",
+            "saksnummer": "4.1.2.2 Test case number 2"
+          },
+          "innvilgetPensjon": "02",
+          "vedtaksDato": "2021-01-11",
+          "startdatoPensjonsRettighet": "2021-02-11",
+          "ytelser": [
+            {
+              "startdatoretttilytelse": "2021-03-12",
+              "sluttdatoutbetaling": "2021-04-12",
+              "beloep": [
+                {
+                  "beloepBrutto": "3400.50",
+                  "valuta": "NOK",
+                  "betalingshyppighetytelse": "99",
+                  "utbetalingshyppighetAnnen": "4.1.6.6.1 Test other payment frequency 2-1-1"
+                },
+                {
+                  "beloepBrutto": "3500.50",
+                  "valuta": "SEK",
+                  "betalingshyppighetytelse": "99",
+                  "utbetalingshyppighetAnnen": "4.1.6.6.1 Test other payment frequency 2-1-2"
+                }
+              ]
+            },
+            {
+              "startdatoretttilytelse": "2021-03-13",
+              "sluttdatoutbetaling": "2021-04-13",
+              "beloep": [
+                {
+                  "beloepBrutto": "3600.50",
+                  "valuta": "NOK",
+                  "betalingshyppighetytelse": "99",
+                  "utbetalingshyppighetAnnen": "4.1.6.6.1 Test other payment frequency 2-2-1"
+                },
+                {
+                  "beloepBrutto": "3700.50",
+                  "valuta": "SEK",
+                  "betalingshyppighetytelse": "99",
+                  "utbetalingshyppighetAnnen": "4.1.6.6.1 Test other payment frequency 2-2-2"
+                }
+              ]
+            }
+          ],
+          "reduksjonsGrunn": "02",
+          "revurderingtidsfrist": "4.1.8.1 Test time limits for review 2",
+          "adressatForRevurdering": [
+            {
+              "adressatforrevurdering": "4.1.8.2.1 Test where address review 2-1"
+            },
+            {
+              "adressatforrevurdering": "4.1.8.2.1 Test where address review 2-2"
+            }
+          ]
+        }
+      ],
+      "avslag": [
+        {
+          "pensjonType": "01",
+          "pin": {
+            "land": "NO",
+            "identifikator": "5.1.2.1.2 Test personal identification number 1",
+            "sektor": "pensjoner",
+            "institusjon": {
+              "institusjonsid": "5.1.2.1.4.1 Test institution id 1",
+              "institusjonsnavn": "5.1.2.1.4.2 Test institution name 1",
+              "saksnummer": "5.1.2.2 Test case number 1"
+            }
+          },
+          "dato": "2020-05-10",
+          "begrunnelse": "01",
+          "tidsfristForRevurdering": "5.1.5.1 Test time limits for review 1",
+          "adressatforRevurderingAvslag": [
+            {
+              "adressatforrevurdering": "5.1.5.2.1 Test where address review 1-1"
+            },
+            {
+              "adressatforrevurdering": "5.1.5.2.1 Test where address review 1-2"
+            }
+          ]
+        },
+        {
+          "pensjonType": "02",
+          "pin": {
+            "land": "SE",
+            "identifikator": "5.1.2.1.2 Test personal identification number 2",
+            "sektor": "alle",
+            "institusjon": {
+              "institusjonsid": "5.1.2.1.4.1 Test institution id 2",
+              "institusjonsnavn": "5.1.2.1.4.2 Test institution name 2",
+              "saksnummer": "5.1.2.2 Test case number 2"
+            }
+          },
+          "dato": "2021-05-11",
+          "begrunnelse": "06",
+          "tidsfristForRevurdering": "5.1.5.1 Test time limits for review 2",
+          "adressatforRevurderingAvslag": [
+            {
+              "adressatforrevurdering": "5.1.5.2.1 Test where address review 2-1"
+            },
+            {
+              "adressatforrevurdering": "5.1.5.2.1 Test where address review 2-2"
+            }
+          ]
+        }
+      ],
+      "utsendtDato": "2020-06-10"
+    }
+  }
+}

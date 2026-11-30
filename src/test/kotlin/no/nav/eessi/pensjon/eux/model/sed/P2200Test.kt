@@ -10,10 +10,8 @@ class P2200Test {
 
     @Test
     fun renamedBenefitBasisPreservesJsonProperty() {
-        val benefit = YtelserItem(
-            mottasbasertpaaitem = listOf(MottasbasertpaaItem(mottasbasertpaa = "01"))
-        )
-        val expected = """{"mottasbasertpaaitem":[{"mottasbasertpaa":"01"}]}"""
+        val benefit = YtelserItem(basertPaa = listOf(BasertPaa(botidEllerArbeid = "01")))
+        val expected = """{"basertPaa":[{"botidEllerArbeid":"01"}]}"""
 
         JSONAssert.assertEquals(expected, benefit.toJsonSkipEmpty(), true)
         assertEquals(benefit, mapJsonToAny<YtelserItem>(expected))
@@ -30,8 +28,8 @@ class P2200Test {
         val uforhet = p2200.navP2200?.bruker?.uforhet
 
         val p2200json = p2200.toJsonSkipEmpty()
-//        JSONAssert.assertEquals(p2200json, p2200Json(), true)
-//        JSONAssert.assertEquals(p2200Json(), p2200json, true)
+        JSONAssert.assertEquals(p2200json, p2200Json(), true)
+        JSONAssert.assertEquals(p2200Json(), p2200json, true)
 
         //1.1.1  Country
         assertEquals("AT", p2200.navP2200?.eessisak?.firstOrNull()?.land)
@@ -190,11 +188,15 @@ class P2200Test {
         //4.1.9.5.1. Other payment frequency
         assertEquals("fritekstfelt", pensjonP2200?.ytelser?.firstOrNull()?.beloep?.firstOrNull()?.utbetalingshyppighetAnnen)
         //4.1.10.1. The pension received is based on
-        assertEquals("45", pensjonP2200?.ytelser?.firstOrNull()?.mottasbasertpaaitem?.firstOrNull()?.totalbruttobeloepbostedsbasert)
+        assertEquals("45", pensjonP2200?.ytelser?.firstOrNull()?.basertPaa?.firstOrNull()?.totalBruttobeloepBostedsbasert)
         //4.1.10.2. Total gross amount of residence - based pension (rina enum 01 tilsvarer Residence)
-        assertEquals("01", pensjonP2200?.ytelser?.firstOrNull()?.mottasbasertpaaitem?.firstOrNull()?.mottasbasertpaa)
+        assertEquals("01", pensjonP2200?.ytelser?.firstOrNull()?.basertPaa?.firstOrNull()?.botidEllerArbeid)
         //4.1.10.3. Total gross amount of work related pension
-        assertEquals("54", pensjonP2200?.ytelser?.firstOrNull()?.mottasbasertpaaitem?.firstOrNull()?.totalbruttobeloeparbeidsbasert)
+        assertEquals("54", pensjonP2200?.ytelser?.firstOrNull()?.basertPaa?.firstOrNull()?.totalBruttobeloepArbeidsbasert)
+        //4.1.10.2. Total gross amount of residence - based pension (rina enum 01 tilsvarer Residence)
+        assertEquals("01", pensjonP2200?.ytelser?.firstOrNull()?.basertPaa?.firstOrNull()?.botidEllerArbeid)
+        //4.1.10.3. Total gross amount of work related pension
+        assertEquals("54", pensjonP2200?.ytelser?.firstOrNull()?.basertPaa?.firstOrNull()?.totalBruttobeloepArbeidsbasert)
 
         /** 5 Spouse */
         //5.1. Spouse type
@@ -575,11 +577,11 @@ class P2200Test {
           "pensjon": {
             "ytelser": [
           {
-                "mottasbasertpaaitem": [
+                "basertPaa": [
                   {
-                    "totalbruttobeloeparbeidsbasert": "54",
-                    "mottasbasertpaa": "01",
-                    "totalbruttobeloepbostedsbasert": "45"
+                    "totalBruttobeloepArbeidsbasert": "54",
+                    "botidEllerArbeid": "01",
+                    "totalBruttobeloepBostedsbasert": "45"
                   }
                 ],
                 "status": "02",
