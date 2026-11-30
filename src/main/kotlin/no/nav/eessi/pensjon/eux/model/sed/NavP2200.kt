@@ -17,6 +17,11 @@ data class BrukerP2200(
     val far: Foreldre? = null,
     val person: Person? = null,
     val adresse: Adresse? = null,
+    //TODO: P2200 CDM 4.5: $nav.bruker.arbeidsforhold has no ACL destination; employment
+    // maps from $pensjon.bruker.arbeidsforhold[x] to
+    // P2200.InsuredPersonEmploymentSelfEmploymentDetails.EmploymentSelfEmploymentDetails[x].
+    // Use the pension-side list in producers, or agree on a compatible source migration in
+    // P2200_v4.5.json; test both directions before changing this shared-looking model shape.
     val arbeidsforhold: List<ArbeidsforholdItem>? = null,
     val bank: Bank? = null,
     val uforhet: Uforhet? = null,
