@@ -1,12 +1,9 @@
 package no.nav.eessi.pensjon.eux.model.sed
 
-import com.fasterxml.jackson.annotation.JsonIgnore
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties
 import com.fasterxml.jackson.annotation.JsonInclude
-import com.fasterxml.jackson.annotation.JsonProperty
 import com.fasterxml.jackson.annotation.JsonValue
 import java.time.LocalDate
-import java.time.LocalDateTime
 
 open class MeldingOmPensjon(
 	open val melding: String?,
@@ -74,12 +71,23 @@ data class Utsettelse(
 @JsonIgnoreProperties(ignoreUnknown = true)
 data class P2200Pensjon(
 	override val ytelser: List<YtelserItem>? = null,
+	//TODO: P2200 CDM 4.5: $pensjon.kravDato and $pensjon.forespurtstartdato have no ACL destinations.
+	// P2200.Miscellaneous.dateClaim reads $nav.krav.dato instead. Confirm intended support before
+	// populating these model-only fields; use nav.krav.dato for the mapped claim date.
 	override val kravDato: Krav? = null,
 	override val forespurtstartdato: String? = null,
 
 	val bruker: Bruker? = null,
 	//P2XXX
+	//TODO: P2200 CDM 4.5: $pensjon.vedtak and $pensjon.institusjonennaaikkesoektompensjon
+	// have no template mappings. Confirm whether they belong in P2200; add verified destinations
+	// in P2200_v4.5.json and paired fixtures if supported, otherwise document model-only use.
 	val vedtak: List<VedtakItemP2200>? = null,
+	// Mapping (P2200 CDM 4.5): $pensjon.vedlegg[x] -> P2200.Miscellaneous.attachments.value[x]
+	//TODO: P2200 CDM 4.5: vedleggpensjonkoder.properties maps medisinsk_dokumentasjon to 01,
+	// but P2200_oversettelser.json labels 01 as employment certificates (and 03 as education).
+	// Confirm the CDM code list, then make the ACL attachment conversion version/SED-aware;
+	// do not globally change shared codes. Update semantic expectations in both fixture formats.
 	val vedlegg: List<String> ? = null,
 	val vedleggandre: String? = null,
 
@@ -106,20 +114,26 @@ data class Institusjon(
 //P2000 - P2200 - P7000
 @JsonIgnoreProperties(ignoreUnknown = true)
 data class YtelserItem(
-	val totalbruttobeloeparbeidsbasert: String? = null,
+	val totalBruttobeloepArbeidsbasert: String? = null,
 	val institusjon: Institusjon? = null,
+	//TODO: P2200 CDM 4.5: legacy $pensjon.ytelser[x].institusjon.pin has no ACL destination.
+	// Use pin.identifikator for this version; add a version-aware adapter in the producer if
+	// legacy data must be retained, and verify that conflicting PIN values are not silently chosen.
 	val pin: PinItem? = null,
 	val startdatoutbetaling: String? = null,
-	val mottasbasertpaa: String? = null,
+	val botidEllerArbeid: String? = null,
 	val annenytelse: String? = null,
-	val mottasbasertpaaitem: List<MottasbasertpaaItem>? = null,
+	//Dette feltet finnes KUN i P2200
+	val basertPaa: List<BasertPaa>? = null,
 	val ytelse: String? = null,
 	val startdatoretttilytelse: String? = null,
 	val sluttdatoutbetaling: String? = null,
+	// Mapping (P2200 CDM 4.5): $pensjon.ytelser[x].sluttdatorettilutbetaling
+	// -> P2200.InsuredPersonBenefitDetails.BenefitDetails[x].endDateEntitlementBenefits
 	val sluttdatorettilutbetaling: String? = null,
 	val beloep: List<BeloepItem>? = null,
 	val status: String? = null,
-	val totalbruttobeloepbostedsbasert: String? = null,
+	val totalBruttobeloepBostedsbasert: String? = null,
 	val retttilytelsevedsykdom: String? = null
 	)
 
@@ -134,13 +148,13 @@ data class BeloepItem(
         val utbetalingshyppighetAnnen: String? = null
 )
 
-data class MottasbasertpaaItem(
-	val totalbruttobeloepbostedsbasert: String? = null,
-	val totalbruttobeloeparbeidsbasert: String? = null,
-	val mottasbasertpaa: String? = null,
+data class BasertPaa(
+	val totalBruttobeloepBostedsbasert: String? = null,
+	val totalBruttobeloepArbeidsbasert: String? = null,
+	val botidEllerArbeid: String?,
 	)
 
-enum class BasertPaa(@JsonValue val kode: String) {
+enum class BotidEllerArbeid(@JsonValue val kode: String) {
 	botid("01"),
 	i_arbeid("02"),
 	annet("99")
@@ -183,7 +197,7 @@ data class VedtakItem(
 	val resultat: String? = null,
 	val beregning: List<BeregningItem>? = null,
 	val avslagbegrunnelse: List<AvslagbegrunnelseItem>? = null,
-	val basertPaa: BasertPaa? = null,
+	val basertPaa: String? = null,
 	val artikkel: String? = null,
 	val basertPaaAnnen: String? = null,
 	val delvisstans: DelvisstansItem? = null, //2021.09.06, lagt inn grunnet mapping
