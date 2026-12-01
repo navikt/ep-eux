@@ -32,3 +32,4 @@ Prosjektet er satt opp med støtte for å kunne kjøre SonarQube, med JaCoCo for
 
 Siden Snyk ikke støtter Gradle sin Kotlin DSL må sjekker kjøres fra kommandolinjen.
 Se: https://support.snyk.io/hc/en-us/articles/360003812458-Getting-started-with-the-CLI
+
