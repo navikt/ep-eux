@@ -2,6 +2,7 @@ package no.nav.eessi.pensjon.eux.model.sed
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties
 import com.fasterxml.jackson.annotation.JsonInclude
+import com.fasterxml.jackson.annotation.JsonProperty
 import com.fasterxml.jackson.annotation.JsonValue
 import java.time.LocalDate
 
@@ -22,14 +23,14 @@ class MeldingOmPensjonP2200(
 
 @JsonIgnoreProperties(ignoreUnknown = true)
 open class Pensjon(
-
 	open val gjenlevende: Bruker? = null, // Brukes fleres steder
 		//P2000
 	val angitidligstdato: String? = null,
 	val utsettelse: List<Utsettelse>? = null,
 
 		//P2XXX
-	open val ytelser: List<YtelserItem>? = null,
+	@JsonProperty("ytelser")
+	open val ytelser: List<YtelseFelles>? = null,
 	open val forespurtstartdato: String? = null,
 	open val kravDato: Krav? = null, //kravDato pkt. 9.1 P2000
 
@@ -37,9 +38,11 @@ open class Pensjon(
 	val landspesifikk: Landspesifikk? = null
 )
 
+interface YtelseFelles {}
+
 @JsonIgnoreProperties(ignoreUnknown = true)
 data class P2000Pensjon(
-	override val ytelser: List<YtelserItem>? = null,
+	override val ytelser: List<YtelserItemP2000>? = null,
 	override val gjenlevende: Bruker? = null,
 	override val kravDato: Krav? = null,
 	override val forespurtstartdato: String? = null,
@@ -70,7 +73,7 @@ data class Utsettelse(
 //P2200
 @JsonIgnoreProperties(ignoreUnknown = true)
 data class P2200Pensjon(
-	override val ytelser: List<YtelserItem>? = null,
+	override val ytelser: List<YtelserItemP2200>? = null,
 	//TODO: P2200 CDM 4.5: $pensjon.kravDato and $pensjon.forespurtstartdato have no ACL destinations.
 	// P2200.Miscellaneous.dateClaim reads $nav.krav.dato instead. Confirm intended support before
 	// populating these model-only fields; use nav.krav.dato for the mapped claim date.
@@ -111,31 +114,69 @@ data class Institusjon(
         val utstedelsesDato: String? = null  //4.1.4.
 )
 
-//P2000 - P2200 - P7000
+//P2200 - P7000
 @JsonIgnoreProperties(ignoreUnknown = true)
-data class YtelserItem(
-	val totalBruttobeloepArbeidsbasert: String? = null,
+data class YtelserItemP2200(
 	val institusjon: Institusjon? = null,
 	//TODO: P2200 CDM 4.5: legacy $pensjon.ytelser[x].institusjon.pin has no ACL destination.
 	// Use pin.identifikator for this version; add a version-aware adapter in the producer if
 	// legacy data must be retained, and verify that conflicting PIN values are not silently chosen.
 	val pin: PinItem? = null,
 	val startdatoutbetaling: String? = null,
-	val botidEllerArbeid: String? = null,
 	val annenytelse: String? = null,
 	//Dette feltet finnes KUN i P2200
 	val basertPaa: List<BasertPaa>? = null,
 	val ytelse: String? = null,
 	val startdatoretttilytelse: String? = null,
 	val sluttdatoutbetaling: String? = null,
-	// Mapping (P2200 CDM 4.5): $pensjon.ytelser[x].sluttdatorettilutbetaling
+	// Mapping (P2200 CDM 4.5): $pensjon.ytelser[x].sluttdatoRettTilUtbetaling
 	// -> P2200.InsuredPersonBenefitDetails.BenefitDetails[x].endDateEntitlementBenefits
-	val sluttdatorettilutbetaling: String? = null,
+	val sluttdatoRettTilUtbetaling: String? = null,
+	val beloep: List<BeloepItem>? = null,
+	val status: String? = null
+	) : YtelseFelles
+
+@JsonIgnoreProperties(ignoreUnknown = true)
+data class YtelserItemP2000(
+	val institusjon: Institusjon? = null,
+	//TODO: P2200 CDM 4.5: legacy $pensjon.ytelser[x].institusjon.pin has no ACL destination.
+	// Use pin.identifikator for this version; add a version-aware adapter in the producer if
+	// legacy data must be retained, and verify that conflicting PIN values are not silently chosen.
+	val pin: PinItem? = null,
+	val startdatoutbetaling: String? = null,
+	val annenytelse: String? = null,
+	val totalBruttobeloepArbeidsbasert: String? = null,
+	val botidEllerArbeid: String? = null,
+	val totalBruttobeloepBostedsbasert: String? = null,
+	val ytelse: String? = null,
+	val startdatoretttilytelse: String? = null,
+	val sluttdatoutbetaling: String? = null,
+	val sluttdatoRettTilUtbetaling: String? = null,
 	val beloep: List<BeloepItem>? = null,
 	val status: String? = null,
-	val totalBruttobeloepBostedsbasert: String? = null,
-	val retttilytelsevedsykdom: String? = null
-	)
+) : YtelseFelles
+
+@JsonIgnoreProperties(ignoreUnknown = true)
+data class YtelserItemP2100(
+	val startdatoutbetaling: String? = null,
+	val beloep: List<BeloepItem>? = null,
+	val startdatoretttilytelse: String? = null,
+	val status: String? = null,
+	val institusjon: Institusjon? = null,
+	val sluttdatoRettTilUtbetaling: String? = null,
+	val sluttdatoutbetaling: String? = null,
+	val annenytelse: String? = null,
+	val ytelse: String? = null,
+	val retttilytelsevedsykdom: String? = null,
+) : YtelseFelles
+
+@JsonIgnoreProperties(ignoreUnknown = true)
+data class YtelserItemP7000(
+	val beloep: List<BeloepItem>? = null,
+	val sluttdatoutbetaling: String? = null,
+	val startdatoretttilytelse: String? = null,
+	val institusjon: Institusjon? = null,
+) : YtelseFelles
 
 @JsonIgnoreProperties(ignoreUnknown = true)
 data class BeloepItem(

@@ -17,7 +17,7 @@ data class SamletMeldingVedtak(
 
 //kap 4 Tildelte pensjoner
 data class TildeltPensjonItem(
-    val ytelser: List<YtelserItem>? = null, //4
+    val ytelser: List<YtelserItemP7000>? = null, //4
     val pensjonType: String? = null, //4.1.1
     val tildeltePensjonerLand: String? = null,   //4.1.2.1.1.
     val adressatForRevurdering: List<AdressatForRevurderingItem>? = null,   //4.1.8.2.1.

@@ -5,7 +5,7 @@ import com.fasterxml.jackson.annotation.JsonIgnoreProperties
 @JsonIgnoreProperties(ignoreUnknown = true)
 data class P2100Pensjon(
     override val gjenlevende: Bruker? = null,
-    override val ytelser: List<YtelserItem>? = null,
+    override val ytelser: List<YtelserItemP2100>? = null,
     override val forespurtstartdato: String? = null,
     override val kravDato: Krav? = null,
     val bruker: Bruker? = null,
