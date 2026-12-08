@@ -20,8 +20,8 @@ class P2000HelMappetTest {
         val pensjon = p2000.p2000pensjon
 
         val p2000SkipNullJson = p2000.toJsonSkipEmpty()
-//        JSONAssert.assertEquals(p2000SkipNullJson, p2000Json(), true)
-//        JSONAssert.assertEquals(p2000Json(), p2000SkipNullJson, true)
+        JSONAssert.assertEquals(p2000SkipNullJson, p2000Json(), true)
+        JSONAssert.assertEquals(p2000Json(), p2000SkipNullJson, true)
 
         //1.1.1  Country
         assertEquals("AT", p2000.nav?.eessisak?.firstOrNull()?.land)
