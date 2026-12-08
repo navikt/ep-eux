@@ -430,14 +430,14 @@ class P2200HelMappetTest {
         // Mapping: $pensjon.ytelser[x].startdatoretttilytelse -> P2200.InsuredPersonBenefitDetails.BenefitDetails[x].startDateEntitlementBenefits
         assertEquals("2021-01-02", pensjonYtelserSecond?.startdatoretttilytelse, "4.1.7 pensjon.ytelser.1.startdatoretttilytelse")
         // 4.1.8 End date of entitlement (entry 1)
-        //TODO: 4.1.8 Fix the v4.4 entitlement-end-date ACL source to sluttdatorettilutbetaling.
+        //TODO: 4.1.8 Fix the v4.4 entitlement-end-date ACL source to sluttdatoRettTilUtbetaling.
         // Mapping (ACL v4.4, unresolved): $pensjon.ytelser[x].sluttdatoRettTilUtbetaling -> P2200.InsuredPersonBenefitDetails.BenefitDetails[x].endDateEntitlementBenefits
-        // Mapping (ACL v4.5): $pensjon.ytelser[x].sluttdatorettilutbetaling -> P2200.InsuredPersonBenefitDetails.BenefitDetails[x].endDateEntitlementBenefits
-        assertEquals("2020-03-02", pensjonYtelserFirst?.sluttdatorettilutbetaling, "4.1.8 pensjon.ytelser.0.sluttdatorettilutbetaling")
+        // Mapping (ACL v4.5): $pensjon.ytelser[x].sluttdatoRettTilUtbetaling -> P2200.InsuredPersonBenefitDetails.BenefitDetails[x].endDateEntitlementBenefits
+        assertEquals("2020-03-02", pensjonYtelserFirst?.sluttdatoRettTilUtbetaling, "4.1.8 pensjon.ytelser.0.sluttdatoRettTilUtbetaling")
         // 4.1.8 End date of entitlement (entry 2)
-        //TODO: 4.1.8 Fix the v4.4 entitlement-end-date ACL source to sluttdatorettilutbetaling.
-        // Mapping (ACL v4.5): $pensjon.ytelser[x].sluttdatorettilutbetaling -> P2200.InsuredPersonBenefitDetails.BenefitDetails[x].endDateEntitlementBenefits
-        assertEquals("2021-03-02", pensjonYtelserSecond?.sluttdatorettilutbetaling, "4.1.8 pensjon.ytelser.1.sluttdatorettilutbetaling")
+        //TODO: 4.1.8 Fix the v4.4 entitlement-end-date ACL source to sluttdatoRettTilUtbetaling.
+        // Mapping (ACL v4.5): $pensjon.ytelser[x].sluttdatoRettTilUtbetaling -> P2200.InsuredPersonBenefitDetails.BenefitDetails[x].endDateEntitlementBenefits
+        assertEquals("2021-03-02", pensjonYtelserSecond?.sluttdatoRettTilUtbetaling, "4.1.8 pensjon.ytelser.1.sluttdatoRettTilUtbetaling")
         // 4.1.9.1 amount (entry 1)
         // Mapping: $pensjon.ytelser[x].beloep[x].beloep -> P2200.InsuredPersonBenefitDetails.BenefitDetails[x].Amount[x].amount
         assertEquals("1000.50", pensjonYtelserFirstBeloepFirst?.beloep, "4.1.9.1 pensjon.ytelser.0.beloep.0.beloep")
@@ -498,12 +498,6 @@ class P2200HelMappetTest {
         // 4.1.9.5.1 other Payment Frequency (entry 4)
         // Mapping: $pensjon.ytelser[x].beloep[x].annenbetalingshyppighetytelse -> P2200.InsuredPersonBenefitDetails.BenefitDetails[x].Amount[x].PleaseFillInFollowingIfPaymentFrequencyOther.otherPaymentFrequency
         assertEquals("4.1.9.5.1 Test other Payment Frequency 4", pensjonYtelserSecondBeloepSecond?.annenbetalingshyppighetytelse, "4.1.9.5.1 pensjon.ytelser.1.beloep.1.annenbetalingshyppighetytelse")
-        // 4.1.10.1 the Pension Received Based On (entry 1)
-        // Mapping: $pensjon.ytelser[x].basertPaa -> P2200.InsuredPersonBenefitDetails.BenefitDetails[x].ThePensionReceivedBasedOn[x].thePensionReceivedBasedOn.value[x]
-        assertEquals("01", pensjonYtelserFirst?.botidEllerArbeid, "4.1.10.1 pensjon.ytelser.0.basertPaa")
-        // 4.1.10.1 the Pension Received Based On (entry 2)
-        // Mapping: $pensjon.ytelser[x].basertPaa -> P2200.InsuredPersonBenefitDetails.BenefitDetails[x].ThePensionReceivedBasedOn[x].thePensionReceivedBasedOn.value[x]
-        assertEquals("02", pensjonYtelserSecond?.botidEllerArbeid, "4.1.10.1 pensjon.ytelser.1.basertPaa")
         // 4.1.10.1 the Pension Received Based On (entry 1)
         // Mapping: $pensjon.ytelser[x].basertPaaitem[x].basertPaa -> P2200.InsuredPersonBenefitDetails.BenefitDetails[x].ThePensionReceivedBasedOn[x].thePensionReceivedBasedOn.value[x]
         assertEquals("02", pensjonYtelserFirstBasertPaaFirst?.botidEllerArbeid, "4.1.10.1 pensjon.ytelser.0.basertPaaitem.0.basertPaa")

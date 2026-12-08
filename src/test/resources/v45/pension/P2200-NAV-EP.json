@@ -407,7 +407,7 @@
           }
         ],
         "status": "01",
-        "sluttdatorettilutbetaling": "2020-11-17",
+        "sluttdatoRettTilUtbetaling": "2020-11-17",
         "sluttdatoutbetaling": "2020-12-18",
         "startdatoretttilytelse": "2020-01-19"
       },
@@ -454,7 +454,7 @@
           }
         ],
         "status": "02",
-        "sluttdatorettilutbetaling": "2021-11-17",
+        "sluttdatoRettTilUtbetaling": "2021-11-17",
         "sluttdatoutbetaling": "2021-12-18",
         "startdatoretttilytelse": "2021-01-19"
       }

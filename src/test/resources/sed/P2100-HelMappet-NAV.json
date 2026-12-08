@@ -375,7 +375,7 @@
         "startdatoutbetaling": "2020-02-01",
         "sluttdatoutbetaling": "2024-03-01",
         "startdatoretttilytelse": "2020-01-01",
-        "sluttdatorettilutbetaling": "2024-02-01",
+        "sluttdatoRettTilUtbetaling": "2024-02-01",
         "beloep": [
           {
             "beloep": "1100.50",
@@ -404,7 +404,7 @@
         "startdatoutbetaling": "2020-02-01",
         "sluttdatoutbetaling": "2024-03-01",
         "startdatoretttilytelse": "2020-01-01",
-        "sluttdatorettilutbetaling": "2024-02-01",
+        "sluttdatoRettTilUtbetaling": "2024-02-01",
         "beloep": [
           {
             "beloep": "2100.50",

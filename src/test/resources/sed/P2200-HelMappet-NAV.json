@@ -406,14 +406,13 @@
             "botidEllerArbeid": "01"
           }
         ],
-        "botidEllerArbeid": "01",
         "status": "01",
         "sluttdatoutbetaling": "2020-04-02",
         "startdatoretttilytelse": "2020-01-02",
         "pin": {
           "identifikator": "TEST-V45-PIN-1"
         },
-        "sluttdatorettilutbetaling": "2020-03-02"
+        "sluttdatoRettTilUtbetaling": "2020-03-02"
       },
       {
         "beloep": [
@@ -455,14 +454,13 @@
             "botidEllerArbeid": "02"
           }
         ],
-        "botidEllerArbeid": "02",
         "status": "02",
         "sluttdatoutbetaling": "2021-04-02",
         "startdatoretttilytelse": "2021-01-02",
         "pin": {
           "identifikator": "TEST-V45-PIN-2"
         },
-        "sluttdatorettilutbetaling": "2021-03-02"
+        "sluttdatoRettTilUtbetaling": "2021-03-02"
       }
     ],
     "bruker": {

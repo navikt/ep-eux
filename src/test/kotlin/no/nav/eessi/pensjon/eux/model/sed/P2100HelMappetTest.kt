@@ -17,7 +17,7 @@ import org.skyscreamer.jsonassert.JSONAssert
  *
  * Known template/model differences:
  * - 7.1.8: templates read sluttdatoUtbetaling, but the model's entitlement end date
- *   is sluttdatorettilutbetaling. Distinct dates below prevent conflating it with 7.1.6.
+ *   is sluttdatoRettTilUtbetaling. Distinct dates below prevent conflating it with 7.1.6.
  * - 4.1/4.2: templates use dodsDetalj; the model uses dodsdetalj.
  * Non-SEPA fields in the templates have no visible numbers in this PDF and are not covered.
  */
@@ -455,10 +455,10 @@ class P2100HelMappetTest {
         // Mapping (ACL v4.4/v4.5): $pensjon.ytelser[x].startdatoretttilytelse -> P2100.ClaimantBenefitDetails.BenefitDetails[x].startDateEntitlementBenefits
         assertEquals("2020-01-01", firstBenefit?.startdatoretttilytelse, "7.1.7 pensjon.ytelser.0.startdatoretttilytelse")
         // 7.1.8 End date of entitlement (model only; entry 1)
-        //TODO 7.1.8 Fix the ACL path: sluttdatoUtbetaling is missing; the model uses sluttdatorettilutbetaling.
+        //TODO 7.1.8 Fix the ACL path: sluttdatoUtbetaling is missing; the model uses sluttdatoRettTilUtbetaling.
         // Mapping (ACL v4.4/v4.5): $pensjon.ytelser[x].sluttdatoUtbetaling -> P2100.ClaimantBenefitDetails.BenefitDetails[x].endDateEntitlementBenefits
-        // Model assertion: $pensjon.ytelser[x].sluttdatorettilutbetaling (not currently mapped by the ACL).
-        assertEquals("2024-02-01", firstBenefit?.sluttdatorettilutbetaling, "7.1.8 pensjon.ytelser.0.sluttdatorettilutbetaling")
+        // Model assertion: $pensjon.ytelser[x].sluttdatoRettTilUtbetaling (not currently mapped by the ACL).
+        assertEquals("2024-02-01", firstBenefit?.sluttdatoRettTilUtbetaling, "7.1.8 pensjon.ytelser.0.sluttdatoRettTilUtbetaling")
         // 7.1.9.1 Amount (benefit 1, amount 1)
         // Mapping (ACL v4.4/v4.5): $pensjon.ytelser[x].beloep[x].beloep -> P2100.ClaimantBenefitDetails.BenefitDetails[x].Amount[x].amount
         assertEquals("1100.50", firstBenefitFirstAmount?.beloep, "7.1.9.1 pensjon.ytelser.0.beloep.0.beloep")
@@ -514,10 +514,10 @@ class P2100HelMappetTest {
         // Mapping (ACL v4.4/v4.5): $pensjon.ytelser[x].startdatoretttilytelse -> P2100.ClaimantBenefitDetails.BenefitDetails[x].startDateEntitlementBenefits
         assertEquals("2020-01-01", secondBenefit?.startdatoretttilytelse, "7.1.7 pensjon.ytelser.1.startdatoretttilytelse")
         // 7.1.8 End date of entitlement (model only; entry 2)
-        //TODO 7.1.8 Fix the ACL path: sluttdatoUtbetaling is missing; the model uses sluttdatorettilutbetaling.
+        //TODO 7.1.8 Fix the ACL path: sluttdatoUtbetaling is missing; the model uses sluttdatoRettTilUtbetaling.
         // Mapping (ACL v4.4/v4.5): $pensjon.ytelser[x].sluttdatoUtbetaling -> P2100.ClaimantBenefitDetails.BenefitDetails[x].endDateEntitlementBenefits
-        // Model assertion: $pensjon.ytelser[x].sluttdatorettilutbetaling (not currently mapped by the ACL).
-        assertEquals("2024-02-01", secondBenefit?.sluttdatorettilutbetaling, "7.1.8 pensjon.ytelser.1.sluttdatorettilutbetaling")
+        // Model assertion: $pensjon.ytelser[x].sluttdatoRettTilUtbetaling (not currently mapped by the ACL).
+        assertEquals("2024-02-01", secondBenefit?.sluttdatoRettTilUtbetaling, "7.1.8 pensjon.ytelser.1.sluttdatoRettTilUtbetaling")
         // 7.1.9.1 Amount (benefit 2, amount 1)
         // Mapping (ACL v4.4/v4.5): $pensjon.ytelser[x].beloep[x].beloep -> P2100.ClaimantBenefitDetails.BenefitDetails[x].Amount[x].amount
         assertEquals("2100.50", secondBenefitFirstAmount?.beloep, "7.1.9.1 pensjon.ytelser.1.beloep.0.beloep")

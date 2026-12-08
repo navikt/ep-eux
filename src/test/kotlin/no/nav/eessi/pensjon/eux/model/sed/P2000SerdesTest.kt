@@ -41,7 +41,7 @@ internal class P2000SerdesTest {
         with(requireNotNull(pensjon.ytelser!!.first())) {
             assertThat(totalBruttobeloepArbeidsbasert).isEqualTo("200")
             assertThat(startdatoutbetaling).isEqualTo("2020-01-01")
-            assertThat(botidEllerArbeid).isEqualTo("botid")
+            assertThat(botidEllerArbeid).isEqualTo("01")
             assertThat(ytelse).isEqualTo("10")
             assertThat(startdatoretttilytelse).isEqualTo("2023-01-01")
             with(requireNotNull(beloep).first()) {

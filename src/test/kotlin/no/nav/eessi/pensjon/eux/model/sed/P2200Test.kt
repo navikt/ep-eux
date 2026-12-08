@@ -10,11 +10,11 @@ class P2200Test {
 
     @Test
     fun renamedBenefitBasisPreservesJsonProperty() {
-        val benefit = YtelserItem(basertPaa = listOf(BasertPaa(botidEllerArbeid = "01")))
+        val benefit = YtelserItemP2200(basertPaa = listOf(BasertPaa(botidEllerArbeid = BotidEllerArbeid.botid.kode)))
         val expected = """{"basertPaa":[{"botidEllerArbeid":"01"}]}"""
 
         JSONAssert.assertEquals(expected, benefit.toJsonSkipEmpty(), true)
-        assertEquals(benefit, mapJsonToAny<YtelserItem>(expected))
+        assertEquals(benefit, mapJsonToAny<YtelserItemP2200>(expected))
     }
 
     @Test
@@ -172,7 +172,7 @@ class P2200Test {
         //4.1.5. Start date of benefits payment mappingsfelt: startDateBenefitsPayment ($pensjon.ytelser[x].startdatoutbetaling)
         assertEquals("2025-06-04", pensjonP2200?.ytelser?.firstOrNull()?.startdatoutbetaling)
         //4.1.6. End date of benefits payment
-        assertEquals("2025-07-11", pensjonP2200?.ytelser?.firstOrNull()?.sluttdatorettilutbetaling)
+        assertEquals("2025-07-11", pensjonP2200?.ytelser?.firstOrNull()?.sluttdatoRettTilUtbetaling)
         //4.1.7. Start date of entitlement to benefits
         assertEquals("2025-03-07", pensjonP2200?.ytelser?.firstOrNull()?.startdatoretttilytelse)
         //4.1.8. End date of entitlement to benefits
@@ -586,7 +586,7 @@ class P2200Test {
                 ],
                 "status": "02",
                 "startdatoutbetaling": "2025-06-04",
-                "sluttdatorettilutbetaling": "2025-07-11",
+                "sluttdatoRettTilUtbetaling": "2025-07-11",
                 "institusjon": {
                   "saksnummer": "154",
                   "land": "AT",

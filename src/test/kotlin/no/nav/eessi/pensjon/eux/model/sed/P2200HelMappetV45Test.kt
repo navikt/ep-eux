@@ -420,10 +420,10 @@ class P2200HelMappetV45Test {
         assertEquals(listOf("01", "02"),
             benefits?.map { item0 -> item0.status },
             "\$pensjon.ytelser[x].status")
-        // Mapping (CDM 4.5): $pensjon.ytelser[x].sluttdatorettilutbetaling -> P2200.InsuredPersonBenefitDetails.BenefitDetails[x].endDateEntitlementBenefits
+        // Mapping (CDM 4.5): $pensjon.ytelser[x].sluttdatoRettTilUtbetaling -> P2200.InsuredPersonBenefitDetails.BenefitDetails[x].endDateEntitlementBenefits
         assertEquals(listOf("2020-11-17", "2021-11-17"),
-            benefits?.map { item0 -> item0.sluttdatorettilutbetaling },
-            "\$pensjon.ytelser[x].sluttdatorettilutbetaling")
+            benefits?.map { item0 -> item0.sluttdatoRettTilUtbetaling },
+            "\$pensjon.ytelser[x].sluttdatoRettTilUtbetaling")
         // Mapping (CDM 4.5): $pensjon.ytelser[x].sluttdatoutbetaling -> P2200.InsuredPersonBenefitDetails.BenefitDetails[x].endDateBenefitsPayment
         assertEquals(listOf("2020-12-18", "2021-12-18"),
             benefits?.map { item0 -> item0.sluttdatoutbetaling },

@@ -156,7 +156,7 @@ class P2000HelMappetTest {
         //4.1.7. Start date of entitlement to benefits
         assertEquals("2021-08-13", pensjon?.ytelser?.firstOrNull()?.startdatoretttilytelse)
         //4.1.8. End date of entitlement to benefits
-        assertEquals("2025-06-18", pensjon?.ytelser?.firstOrNull()?.sluttdatorettilutbetaling)
+        assertEquals("2025-06-18", pensjon?.ytelser?.firstOrNull()?.sluttdatoRettTilUtbetaling)
         //4.1.9.1. Amount
         assertEquals("4191", pensjon?.ytelser?.firstOrNull()?.beloep?.firstOrNull()?.beloep)
         //4.1.9.2. Currency
@@ -168,7 +168,7 @@ class P2000HelMappetTest {
         //4.1.9.5.1. Other payment frequency
         assertEquals("41951AnnenBetalingshyppighet", pensjon?.ytelser?.firstOrNull()?.beloep?.firstOrNull()?.annenbetalingshyppighetytelse)
         //4.1.10.1. The pension received is based on
-        assertEquals("botid", pensjon?.ytelser?.firstOrNull()?.botidEllerArbeid)
+        assertEquals("01", pensjon?.ytelser?.firstOrNull()?.botidEllerArbeid)
         //4.1.10.2. Total gross amount of residence - based pension (rina enum 01 tilsvarer Residence)
         assertEquals("41102", pensjon?.ytelser?.firstOrNull()?.totalBruttobeloepBostedsbasert)
         //4.1.10.3. Total gross amount of work related pension
@@ -586,9 +586,9 @@ class P2000HelMappetTest {
                   "sektor": "pensjoner",
                   "institusjonsid": "DK:AD73"
                 },
-                "botidEllerArbeid": "botid",
+                "botidEllerArbeid": "01",
                 "startdatoretttilytelse": "2021-08-13",
-                "sluttdatorettilutbetaling": "2025-06-18",
+                "sluttdatoRettTilUtbetaling": "2025-06-18",
                 "ytelse": "02"
               }
             ],
