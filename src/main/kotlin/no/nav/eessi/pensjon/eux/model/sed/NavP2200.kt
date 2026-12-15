@@ -13,8 +13,8 @@ class NavP2200 (
 
 @JsonIgnoreProperties(ignoreUnknown = true)
 data class BrukerP2200(
-    val mor: Foreldre? = null,
-    val far: Foreldre? = null,
+    val mor: Person? = null,
+    val far: Person? = null,
     val person: Person? = null,
     val adresse: Adresse? = null,
     //TODO: P2200 CDM 4.5: $nav.bruker.arbeidsforhold has no ACL destination; employment
@@ -40,6 +40,6 @@ data class Uforhet(
 data class EktefelleP2200(
     val person: Person? = null,
     val type: String? = null,
-    val far: Foreldre? = null,
-    val mor: Foreldre? = null
+    val far: Person? = null,
+    val mor: Person? = null
     )

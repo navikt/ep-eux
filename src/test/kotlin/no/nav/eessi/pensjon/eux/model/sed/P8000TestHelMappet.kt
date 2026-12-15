@@ -65,13 +65,13 @@ class P8000TestHelMappet {
         //2.1.8.1.3. Country
         assertEquals("BE", forsikret?.foedested?.land)
         //2.1.8.2. Father's family name at birth
-        assertEquals("farsetternavnvedfoedsel", bruker?.far?.person?.etternavnvedfoedsel)
+        assertEquals("farsetternavnvedfoedsel", bruker?.far?.etternavnvedfoedsel)
         //2.1.8.3. Forename of father
-        assertEquals("farsfornavn", bruker?.far?.person?.fornavn)
+        assertEquals("farsfornavn", bruker?.far?.fornavn)
         //2.1.8.4. Mother's family name at birth
-        assertEquals("morsetternavnvedfoedsel", bruker?.mor?.person?.etternavnvedfoedsel)
+        assertEquals("morsetternavnvedfoedsel", bruker?.mor?.etternavnvedfoedsel)
         //2.1.8.5. Forename of mother
-        assertEquals("morsfornavn", bruker?.mor?.person?.fornavn)
+        assertEquals("morsfornavn", bruker?.mor?.fornavn)
 
         //2.2.1.1. Nationality
         assertEquals("BG", forsikret?.statsborgerskap?.firstOrNull()?.land)
@@ -135,13 +135,13 @@ class P8000TestHelMappet {
         //3.2.8.1.3. Country
         assertEquals("CY", annenperson?.person?.foedested?.land)
         //3.2.8.2. Father's family name at birth
-        assertEquals("FathersFamilyNameAtBirth3282", annenperson?.far?.person?.etternavnvedfoedsel)
+        assertEquals("FathersFamilyNameAtBirth3282", annenperson?.far?.etternavnvedfoedsel)
         //3.2.8.3. Forename of father
-        assertEquals("ForenameFather3283", annenperson?.far?.person?.fornavnvedfoedsel)
+        assertEquals("ForenameFather3283", annenperson?.far?.fornavnvedfoedsel)
         //3.2.8.4. Mother's family name at birth
-        assertEquals("MotherFamilyNameAtBirth3284", annenperson?.mor?.person?.etternavnvedfoedsel)
+        assertEquals("MotherFamilyNameAtBirth3284", annenperson?.mor?.etternavnvedfoedsel)
         //3.2.8.5. Forename of mother
-        assertEquals("ForenameOfMother3285", annenperson?.mor?.person?.fornavnvedfoedsel)
+        assertEquals("ForenameOfMother3285", annenperson?.mor?.fornavnvedfoedsel)
         //3.3.1. Additional information on the person
         //3.3.1.1. Nationality
         assertEquals("DK", annenperson?.person?.statsborgerskap?.firstOrNull()?.land)
@@ -357,30 +357,22 @@ class P8000TestHelMappet {
                "foedselsdato": "2004-01-05"
              },
              "mor": {
-               "person": {
-                 "fornavnvedfoedsel": "ForenameOfMother3285",
-                 "etternavnvedfoedsel": "MotherFamilyNameAtBirth3284"
-               }
+                "fornavnvedfoedsel": "ForenameOfMother3285",
+                "etternavnvedfoedsel": "MotherFamilyNameAtBirth3284"
              },
              "far": {
-               "person": {
-                 "etternavnvedfoedsel": "FathersFamilyNameAtBirth3282",
-                 "fornavnvedfoedsel": "ForenameFather3283"
-               }
+                "etternavnvedfoedsel": "FathersFamilyNameAtBirth3282",
+                "fornavnvedfoedsel": "ForenameFather3283"
              }
            },
            "bruker": {
                "mor" : {
-                "person" : {
-                  "etternavnvedfoedsel" : "morsetternavnvedfoedsel",
-                  "fornavn" : "morsfornavn"
-                }
+                 "etternavnvedfoedsel" : "morsetternavnvedfoedsel",
+                 "fornavn" : "morsfornavn"
               },
               "far" : {
-                "person" : {
-                  "etternavnvedfoedsel" : "farsetternavnvedfoedsel",
-                  "fornavn" : "farsfornavn"
-                }
+                 "etternavnvedfoedsel" : "farsetternavnvedfoedsel",
+                 "fornavn" : "farsfornavn"
               },
              "person": {
                "fornavn": "SART",

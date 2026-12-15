@@ -36,8 +36,8 @@ data class Betalingsdetaljer(
 )
 
 data class BrukerP12000(
-    val mor: Foreldre? = null,
-    val far: Foreldre? = null,
+    val mor: Person? = null,
+    val far: Person? = null,
     val person: Person? = null,
     val adresse: Adresse? = null,
 )

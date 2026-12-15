@@ -11,29 +11,25 @@
     ],
     "bruker": {
       "mor": {
-        "person": {
-          "pin": [
-            {
-              "sektor": "alle",
-              "identifikator": "20080745894"
-            }
-          ],
-          "fornavn": "HANNAMARI-MASK",
-          "doedsdato": "1989-01-28"
-        }
+        "pin": [
+          {
+            "sektor": "alle",
+            "identifikator": "20080745894"
+          }
+        ],
+        "fornavn": "HANNAMARI-MASK",
+        "doedsdato": "1989-01-28"
       },
       "far": {
-        "person": {
-          "pin": [
-            {
-              "sektor": "alle",
-              "identifikator": "14030746512"
-            }
-          ],
-          "fornavn": "CHRISSI-MASK",
-          "etternavnvedfoedsel": "GRANGUIST",
-          "doedsdato": "1978-04-16"
-        }
+        "pin": [
+          {
+            "sektor": "alle",
+            "identifikator": "14030746512"
+          }
+        ],
+        "fornavn": "CHRISSI-MASK",
+        "etternavnvedfoedsel": "GRANGUIST",
+        "doedsdato": "1978-04-16"
       },
       "person": {
         "pin": [

@@ -44,8 +44,8 @@ enum class KravType(@JsonValue val verdi: String?) {
 
 @JsonIgnoreProperties(ignoreUnknown = true)
 data class Bruker(
-        val mor: Foreldre? = null,
-        val far: Foreldre? = null,
+        val mor: Person? = null,
+        val far: Person? = null,
         val person: Person? = null,
         val adresse: Adresse? = null,
         val arbeidsforhold: List<ArbeidsforholdItem>? = null,
@@ -84,15 +84,11 @@ data class Innehaver(
         val navn: String? = null
 )
 
-data class Foreldre(
-        val person: Person
-)
-
 @JsonIgnoreProperties(ignoreUnknown = true)
 data class BarnItem(
-        val mor: Foreldre? = null,
+        val mor: Person? = null,
         val person: Person? = null,
-        val far: Foreldre? = null,
+        val far: Person? = null,
         val relasjontilbruker: String? = null,
         val opplysningeromannetbarn: String? = null,
 

@@ -1,10 +1,8 @@
 package no.nav.eessi.pensjon.eux.model.sed
 
 import no.nav.eessi.pensjon.utils.mapJsonToAny
-import no.nav.eessi.pensjon.utils.toJson
 import no.nav.eessi.pensjon.utils.toJsonSkipEmpty
 import org.junit.jupiter.api.Assertions.assertEquals
-import org.junit.jupiter.api.Disabled
 import org.junit.jupiter.api.Test
 import org.skyscreamer.jsonassert.JSONAssert
 
@@ -127,16 +125,16 @@ class P2100HelMappetTest {
         assertEquals("DK", birthplace?.land, "2.1.8.1.3 nav.bruker.person.foedested.land")
         // 2.1.8.2 Father's family name at birth
         // Mapping (ACL v4.4/v4.5): $nav.bruker.far.person.etternavnvedfoedsel -> P2100.InsuredPerson.PersonIdentification.IfPINNotProvidedForEveryInstitutionPleaseProvide.fatherFamilyNameAtBirth
-        assertEquals("2.1 Father birth name", bruker?.far?.person?.etternavnvedfoedsel, "2.1.8.2 nav.bruker.far.person.etternavnvedfoedsel")
+        assertEquals("2.1 Father birth name", bruker?.far?.etternavnvedfoedsel, "2.1.8.2 nav.bruker.far.person.etternavnvedfoedsel")
         // 2.1.8.3 Father's forename
         // Mapping (ACL v4.4/v4.5): $nav.bruker.far.person.fornavn -> P2100.InsuredPerson.PersonIdentification.IfPINNotProvidedForEveryInstitutionPleaseProvide.forenameFather
-        assertEquals("2.1 Father forename", bruker?.far?.person?.fornavn, "2.1.8.3 nav.bruker.far.person.fornavn")
+        assertEquals("2.1 Father forename", bruker?.far?.fornavn, "2.1.8.3 nav.bruker.far.person.fornavn")
         // 2.1.8.4 Mother's family name at birth
         // Mapping (ACL v4.4/v4.5): $nav.bruker.mor.person.etternavnvedfoedsel -> P2100.InsuredPerson.PersonIdentification.IfPINNotProvidedForEveryInstitutionPleaseProvide.motherFamilyNameAtBirth
-        assertEquals("2.1 Mother birth name", bruker?.mor?.person?.etternavnvedfoedsel, "2.1.8.4 nav.bruker.mor.person.etternavnvedfoedsel")
+        assertEquals("2.1 Mother birth name", bruker?.mor?.etternavnvedfoedsel, "2.1.8.4 nav.bruker.mor.person.etternavnvedfoedsel")
         // 2.1.8.5 Mother's forename
         // Mapping (ACL v4.4/v4.5): $nav.bruker.mor.person.fornavn -> P2100.InsuredPerson.PersonIdentification.IfPINNotProvidedForEveryInstitutionPleaseProvide.forenameMother
-        assertEquals("2.1 Mother forename", bruker?.mor?.person?.fornavn, "2.1.8.5 nav.bruker.mor.person.fornavn")
+        assertEquals("2.1 Mother forename", bruker?.mor?.fornavn, "2.1.8.5 nav.bruker.mor.person.fornavn")
         // 2.2.1.1 Nationality
         // Mapping (ACL v4.4/v4.5): $nav.bruker.person.statsborgerskap[x].land -> P2100.InsuredPerson.AdditionalInformationPerson.AdditionalInformationPerson.nationality.value[x]
         assertEquals("FI", person?.statsborgerskap?.getOrNull(0)?.land, "2.2.1.1 nav.bruker.person.statsborgerskap.0.land")
@@ -288,16 +286,16 @@ class P2100HelMappetTest {
         assertEquals("DK", birthplace?.land, "5.1.8.1.3 pensjon.gjenlevende.person.foedested.land")
         // 5.1.8.2 Father's family name at birth
         // Mapping (ACL v4.4/v4.5): $pensjon.gjenlevende.far.person.etternavnvedfoedsel -> P2100.Claimant.PersonIdentification.IfPINNotProvidedForEveryInstitutionPleaseProvide.fatherFamilyNameAtBirth
-        assertEquals("5.1 Father birth name", claimant?.far?.person?.etternavnvedfoedsel, "5.1.8.2 pensjon.gjenlevende.far.person.etternavnvedfoedsel")
+        assertEquals("5.1 Father birth name", claimant?.far?.etternavnvedfoedsel, "5.1.8.2 pensjon.gjenlevende.far.person.etternavnvedfoedsel")
         // 5.1.8.3 Father's forename
         // Mapping (ACL v4.4/v4.5): $pensjon.gjenlevende.far.person.fornavn -> P2100.Claimant.PersonIdentification.IfPINNotProvidedForEveryInstitutionPleaseProvide.forenameFather
-        assertEquals("5.1 Father forename", claimant?.far?.person?.fornavn, "5.1.8.3 pensjon.gjenlevende.far.person.fornavn")
+        assertEquals("5.1 Father forename", claimant?.far?.fornavn, "5.1.8.3 pensjon.gjenlevende.far.person.fornavn")
         // 5.1.8.4 Mother's family name at birth
         // Mapping (ACL v4.4/v4.5): $pensjon.gjenlevende.mor.person.etternavnvedfoedsel -> P2100.Claimant.PersonIdentification.IfPINNotProvidedForEveryInstitutionPleaseProvide.motherFamilyNameAtBirth
-        assertEquals("5.1 Mother birth name", claimant?.mor?.person?.etternavnvedfoedsel, "5.1.8.4 pensjon.gjenlevende.mor.person.etternavnvedfoedsel")
+        assertEquals("5.1 Mother birth name", claimant?.mor?.etternavnvedfoedsel, "5.1.8.4 pensjon.gjenlevende.mor.person.etternavnvedfoedsel")
         // 5.1.8.5 Mother's forename
         // Mapping (ACL v4.4/v4.5): $pensjon.gjenlevende.mor.person.fornavn -> P2100.Claimant.PersonIdentification.IfPINNotProvidedForEveryInstitutionPleaseProvide.forenameMother
-        assertEquals("5.1 Mother forename", claimant?.mor?.person?.fornavn, "5.1.8.5 pensjon.gjenlevende.mor.person.fornavn")
+        assertEquals("5.1 Mother forename", claimant?.mor?.fornavn, "5.1.8.5 pensjon.gjenlevende.mor.person.fornavn")
         // 5.2.1.1 Nationality
         // Mapping (ACL v4.4/v4.5): $pensjon.gjenlevende.person.statsborgerskap[x].land -> P2100.Claimant.AdditionalInformationPerson.AdditionalInformationPerson.nationality.value[x]
         assertEquals("FI", person?.statsborgerskap?.getOrNull(0)?.land, "5.2.1.1 pensjon.gjenlevende.person.statsborgerskap.0.land")
@@ -625,16 +623,16 @@ class P2100HelMappetTest {
         assertEquals("DK", firstBirthplace?.land, "8.1.1.8.1.3 nav.barn.0.person.foedested.land")
         // 8.1.1.8.2 Father's family name at birth
         // Mapping (ACL v4.4/v4.5): $nav.barn[x].far.person.etternavnvedfoedsel -> P2100.ClaimantChildren.Child[x].PersonIdentification.IfPINNotProvidedForEveryInstitutionPleaseProvide.fatherFamilyNameAtBirth
-        assertEquals("8.1.1 Father birth name", firstChild?.far?.person?.etternavnvedfoedsel, "8.1.1.8.2 nav.barn.0.far.person.etternavnvedfoedsel")
+        assertEquals("8.1.1 Father birth name", firstChild?.far?.etternavnvedfoedsel, "8.1.1.8.2 nav.barn.0.far.person.etternavnvedfoedsel")
         // 8.1.1.8.3 Father's forename
         // Mapping (ACL v4.4/v4.5): $nav.barn[x].far.person.fornavn -> P2100.ClaimantChildren.Child[x].PersonIdentification.IfPINNotProvidedForEveryInstitutionPleaseProvide.forenameFather
-        assertEquals("8.1.1 Father forename", firstChild?.far?.person?.fornavn, "8.1.1.8.3 nav.barn.0.far.person.fornavn")
+        assertEquals("8.1.1 Father forename", firstChild?.far?.fornavn, "8.1.1.8.3 nav.barn.0.far.person.fornavn")
         // 8.1.1.8.4 Mother's family name at birth
         // Mapping (ACL v4.4/v4.5): $nav.barn[x].mor.person.etternavnvedfoedsel -> P2100.ClaimantChildren.Child[x].PersonIdentification.IfPINNotProvidedForEveryInstitutionPleaseProvide.motherFamilyNameAtBirth
-        assertEquals("8.1.1 Mother birth name", firstChild?.mor?.person?.etternavnvedfoedsel, "8.1.1.8.4 nav.barn.0.mor.person.etternavnvedfoedsel")
+        assertEquals("8.1.1 Mother birth name", firstChild?.mor?.etternavnvedfoedsel, "8.1.1.8.4 nav.barn.0.mor.person.etternavnvedfoedsel")
         // 8.1.1.8.5 Mother's forename
         // Mapping (ACL v4.4/v4.5): $nav.barn[x].mor.person.fornavn -> P2100.ClaimantChildren.Child[x].PersonIdentification.IfPINNotProvidedForEveryInstitutionPleaseProvide.forenameMother
-        assertEquals("8.1.1 Mother forename", firstChild?.mor?.person?.fornavn, "8.1.1.8.5 nav.barn.0.mor.person.fornavn")
+        assertEquals("8.1.1 Mother forename", firstChild?.mor?.fornavn, "8.1.1.8.5 nav.barn.0.mor.person.fornavn")
         // 8.1.2.1 Nationality (child 1)
         // Mapping (ACL v4.4/v4.5): $nav.barn[x].person.statsborgerskap[x].land -> P2100.ClaimantChildren.Child[x].AdditionalInformationPerson.nationality.value[x]
         assertEquals("SE", firstPerson?.statsborgerskap?.getOrNull(0)?.land, "8.1.2.1 nav.barn.0.person.statsborgerskap.0.land")
@@ -706,16 +704,16 @@ class P2100HelMappetTest {
         assertEquals("DK", secondBirthplace?.land, "8.1.1.8.1.3 nav.barn.1.person.foedested.land")
         // 8.1.1.8.2 Father's family name at birth
         // Mapping (ACL v4.4/v4.5): $nav.barn[x].far.person.etternavnvedfoedsel -> P2100.ClaimantChildren.Child[x].PersonIdentification.IfPINNotProvidedForEveryInstitutionPleaseProvide.fatherFamilyNameAtBirth
-        assertEquals("8.1.1 Father birth name", secondChild?.far?.person?.etternavnvedfoedsel, "8.1.1.8.2 nav.barn.1.far.person.etternavnvedfoedsel")
+        assertEquals("8.1.1 Father birth name", secondChild?.far?.etternavnvedfoedsel, "8.1.1.8.2 nav.barn.1.far.person.etternavnvedfoedsel")
         // 8.1.1.8.3 Father's forename
         // Mapping (ACL v4.4/v4.5): $nav.barn[x].far.person.fornavn -> P2100.ClaimantChildren.Child[x].PersonIdentification.IfPINNotProvidedForEveryInstitutionPleaseProvide.forenameFather
-        assertEquals("8.1.1 Father forename", secondChild?.far?.person?.fornavn, "8.1.1.8.3 nav.barn.1.far.person.fornavn")
+        assertEquals("8.1.1 Father forename", secondChild?.far?.fornavn, "8.1.1.8.3 nav.barn.1.far.person.fornavn")
         // 8.1.1.8.4 Mother's family name at birth
         // Mapping (ACL v4.4/v4.5): $nav.barn[x].mor.person.etternavnvedfoedsel -> P2100.ClaimantChildren.Child[x].PersonIdentification.IfPINNotProvidedForEveryInstitutionPleaseProvide.motherFamilyNameAtBirth
-        assertEquals("8.1.1 Mother birth name", secondChild?.mor?.person?.etternavnvedfoedsel, "8.1.1.8.4 nav.barn.1.mor.person.etternavnvedfoedsel")
+        assertEquals("8.1.1 Mother birth name", secondChild?.mor?.etternavnvedfoedsel, "8.1.1.8.4 nav.barn.1.mor.person.etternavnvedfoedsel")
         // 8.1.1.8.5 Mother's forename
         // Mapping (ACL v4.4/v4.5): $nav.barn[x].mor.person.fornavn -> P2100.ClaimantChildren.Child[x].PersonIdentification.IfPINNotProvidedForEveryInstitutionPleaseProvide.forenameMother
-        assertEquals("8.1.1 Mother forename", secondChild?.mor?.person?.fornavn, "8.1.1.8.5 nav.barn.1.mor.person.fornavn")
+        assertEquals("8.1.1 Mother forename", secondChild?.mor?.fornavn, "8.1.1.8.5 nav.barn.1.mor.person.fornavn")
         // 8.1.2.1 Nationality (child 2)
         // Mapping (ACL v4.4/v4.5): $nav.barn[x].person.statsborgerskap[x].land -> P2100.ClaimantChildren.Child[x].AdditionalInformationPerson.nationality.value[x]
         assertEquals("SE", secondPerson?.statsborgerskap?.getOrNull(0)?.land, "8.1.2.1 nav.barn.1.person.statsborgerskap.0.land")

@@ -34,8 +34,8 @@ data class Begunstiget(
 //kun for R005
 @JsonIgnoreProperties(ignoreUnknown = true)
 data class RBruker(
-    val mor: Foreldre? = null,
-    val far: Foreldre? = null,
+    val mor: Person? = null,
+    val far: Person? = null,
     val person: PersonR005? = null,
     @JsonFormat(with = [JsonFormat.Feature.ACCEPT_SINGLE_VALUE_AS_ARRAY]) // i R005 kan det være flere adresser pr person
     val adresse: List<Adresse>? = null,

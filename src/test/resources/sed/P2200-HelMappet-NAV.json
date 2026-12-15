@@ -78,16 +78,12 @@
         }
       },
       "far": {
-        "person": {
-          "etternavnvedfoedsel": "2.1.8.2 Test father Family Name At Birth 1",
-          "fornavn": "2.1.8.3 Test forename Father 1"
-        }
+        "etternavnvedfoedsel": "2.1.8.2 Test father Family Name At Birth 1",
+        "fornavn": "2.1.8.3 Test forename Father 1"
       },
       "mor": {
-        "person": {
-          "fornavn": "2.1.8.5 Test forename Mother 1",
-          "etternavnvedfoedsel": "2.1.8.4 Test mother Family Name At Birth 1"
-        }
+        "fornavn": "2.1.8.5 Test forename Mother 1",
+        "etternavnvedfoedsel": "2.1.8.4 Test mother Family Name At Birth 1"
       },
       "uforhet": {
         "startDatoPensjon": "2020-01-02",
@@ -176,16 +172,12 @@
         "etternavnvedfoedsel": "5.2.5 Test family Name At Birth 1"
       },
       "mor": {
-        "person": {
-          "etternavnvedfoedsel": "5.2.8.4 Test mother Family Name At Birth 1",
-          "fornavn": "5.2.8.5 Test forename Mother 1"
-        }
+        "etternavnvedfoedsel": "5.2.8.4 Test mother Family Name At Birth 1",
+        "fornavn": "5.2.8.5 Test forename Mother 1"
       },
       "far": {
-        "person": {
-          "fornavn": "5.2.8.3 Test forename Father 1",
-          "etternavnvedfoedsel": "5.2.8.2 Test father Family Name At Birth 1"
-        }
+        "fornavn": "5.2.8.3 Test forename Father 1",
+        "etternavnvedfoedsel": "5.2.8.2 Test father Family Name At Birth 1"
       },
       "type": "01"
     },
@@ -234,16 +226,12 @@
           "doedsdato": "2020-01-02"
         },
         "mor": {
-          "person": {
-            "fornavn": "6.1.1.8.5 Test forename Mother 1",
-            "etternavnvedfoedsel": "6.1.1.8.4 Test mother Family Name At Birth 1"
-          }
+          "fornavn": "6.1.1.8.5 Test forename Mother 1",
+          "etternavnvedfoedsel": "6.1.1.8.4 Test mother Family Name At Birth 1"
         },
         "far": {
-          "person": {
-            "fornavn": "6.1.1.8.3 Test forename Father 1",
-            "etternavnvedfoedsel": "6.1.1.8.2 Test father Family Name At Birth 1"
-          }
+          "fornavn": "6.1.1.8.3 Test forename Father 1",
+          "etternavnvedfoedsel": "6.1.1.8.2 Test father Family Name At Birth 1"
         },
         "relasjontilbruker43": "99",
         "opplysningeromannetbarn": "6.1.2.3.1 Test specifics Other Child 1",
@@ -293,16 +281,12 @@
           "doedsdato": "2021-01-02"
         },
         "mor": {
-          "person": {
-            "fornavn": "6.1.1.8.5 Test forename Mother 2",
-            "etternavnvedfoedsel": "6.1.1.8.4 Test mother Family Name At Birth 2"
-          }
+          "fornavn": "6.1.1.8.5 Test forename Mother 2",
+          "etternavnvedfoedsel": "6.1.1.8.4 Test mother Family Name At Birth 2"
         },
         "far": {
-          "person": {
-            "fornavn": "6.1.1.8.3 Test forename Father 2",
-            "etternavnvedfoedsel": "6.1.1.8.2 Test father Family Name At Birth 2"
-          }
+          "fornavn": "6.1.1.8.3 Test forename Father 2",
+          "etternavnvedfoedsel": "6.1.1.8.2 Test father Family Name At Birth 2"
         },
         "relasjontilbruker43": "99",
         "opplysningeromannetbarn": "6.1.2.3.1 Test specifics Other Child 2",

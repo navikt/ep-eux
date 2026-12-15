@@ -24,7 +24,7 @@ class P2200Test {
 
         val bruker = p2200.navP2200?.bruker
         val forsikret = p2200.navP2200?.bruker?.person
-        val brukerMor = p2200.navP2200?.bruker?.mor?.person
+        val brukerMor = p2200.navP2200?.bruker?.mor
         val uforhet = p2200.navP2200?.bruker?.uforhet
 
         val p2200json = p2200.toJsonSkipEmpty()
@@ -74,7 +74,7 @@ class P2200Test {
         //2.1.8.2. Father's family name at birth
         assertEquals("venn", forsikret?.etternavnvedfoedsel)
         //2.1.8.3. Forename of father
-        assertEquals("God", bruker?.far?.person?.fornavn)
+        assertEquals("God", bruker?.far?.fornavn)
         //2.1.8.4. Mother's family name at birth
         assertEquals("Forbilde", brukerMor?.etternavnvedfoedsel)
         //2.1.8.5. Forename of mother
@@ -230,19 +230,19 @@ class P2200Test {
         //5.2.8.1.3. Country
         assertEquals("NO", p2200.navP2200?.ektefelle?.person?.foedested?.land)
         //5.2.8.2. Father's family name at birth
-        assertEquals("ert", p2200.navP2200?.ektefelle?.far?.person?.etternavnvedfoedsel)
+        assertEquals("ert", p2200.navP2200?.ektefelle?.far?.etternavnvedfoedsel)
         //5.2.8.3. Forename of father
-        assertEquals("grønn", p2200.navP2200?.ektefelle?.far?.person?.fornavn)
+        assertEquals("grønn", p2200.navP2200?.ektefelle?.far?.fornavn)
         //5.2.8.4. Mother's family name at birth
-        assertEquals("kommode", p2200.navP2200?.ektefelle?.mor?.person?.etternavnvedfoedsel)
+        assertEquals("kommode", p2200.navP2200?.ektefelle?.mor?.etternavnvedfoedsel)
         //5.2.8.5. Forename of mother
-        assertEquals("brun", p2200.navP2200?.ektefelle?.mor?.person?.fornavn)
+        assertEquals("brun", p2200.navP2200?.ektefelle?.mor?.fornavn)
         //5.3.1. Nationality
         assertEquals("DZ", p2200.navP2200?.ektefelle?.person?.statsborgerskap?.firstOrNull()?.land)
         //5.3.2. Previous family name(s)
-        assertEquals("båt", p2200.navP2200?.barn?.firstOrNull()?.far?.person?.etternavnvedfoedsel)
+        assertEquals("båt", p2200.navP2200?.barn?.firstOrNull()?.far?.etternavnvedfoedsel)
         //5.3.3. Previous forename(s)
-        assertEquals("liten", p2200.navP2200?.barn?.firstOrNull()?.far?.person?.fornavn)
+        assertEquals("liten", p2200.navP2200?.barn?.firstOrNull()?.far?.fornavn)
 
         /** 6. Children */
         //6.1.1.1. Family name(s)
@@ -274,13 +274,13 @@ class P2200Test {
         //6.1.1.8.1.3. Country
         assertEquals("NO", p2200.navP2200?.barn?.firstOrNull()?.person?.foedested?.land)
         //6.1.1.8.2. Father's family name at birth
-        assertEquals("båt", p2200.navP2200?.barn?.firstOrNull()?.far?.person?.etternavnvedfoedsel)
+        assertEquals("båt", p2200.navP2200?.barn?.firstOrNull()?.far?.etternavnvedfoedsel)
         //6.1.1.8.3. Forename of father
-        assertEquals("liten", p2200.navP2200?.barn?.firstOrNull()?.far?.person?.fornavn)
+        assertEquals("liten", p2200.navP2200?.barn?.firstOrNull()?.far?.fornavn)
         //6.1.1.8.4. Mother's family name at birth
-        assertEquals("ball", p2200.navP2200?.barn?.firstOrNull()?.mor?.person?.etternavnvedfoedsel)
+        assertEquals("ball", p2200.navP2200?.barn?.firstOrNull()?.mor?.etternavnvedfoedsel)
         //6.1.1.8.5. Forename of mother
-        assertEquals("stor", p2200.navP2200?.barn?.firstOrNull()?.mor?.person?.fornavn)
+        assertEquals("stor", p2200.navP2200?.barn?.firstOrNull()?.mor?.fornavn)
         //6.1.2.1. Nationality
         assertEquals("BG", p2200.navP2200?.barn?.firstOrNull()?.person?.statsborgerskap?.firstOrNull()?.land)
         //6.1.2.2. Relationship to the insured person (rina enum 01 Own Child)
@@ -350,10 +350,8 @@ class P2200Test {
           "nav": {
             "bruker": {
               "mor": {
-                "person": {
-                  "etternavnvedfoedsel": "Forbilde",
-                  "fornavn": "dårlig"
-                }
+                 "etternavnvedfoedsel": "Forbilde",
+                 "fornavn": "dårlig"
               },
               "person": {
                 "fornavn": "sur",
@@ -434,10 +432,8 @@ class P2200Test {
                 }
               },
               "far": {
-                "person": {
-                  "fornavn": "God",
-                  "etternavnvedfoedsel": "Venn"
-                }
+                 "fornavn": "God",
+                 "etternavnvedfoedsel": "Venn"
               }
             },
             "barn": [
@@ -445,10 +441,8 @@ class P2200Test {
                 "opplysningeromannetbarn": "opplysningeromannetbarn",
                 "relasjontilbruker43": "eget_barn",
                 "far": {
-                  "person": {
-                    "etternavnvedfoedsel": "båt",
-                    "fornavn": "liten"
-                  }
+                   "etternavnvedfoedsel": "båt",
+                   "fornavn": "liten"
                 },
                 "person": {
                   "pin": [
@@ -481,10 +475,8 @@ class P2200Test {
                   "fornavnvedfoedsel": "bil"
                 },
                 "mor": {
-                  "person": {
-                    "fornavn": "stor",
-                    "etternavnvedfoedsel": "ball"
-                  }
+                   "fornavn": "stor",
+                   "etternavnvedfoedsel": "ball"
                 }
               }
             ],
@@ -523,10 +515,8 @@ class P2200Test {
             },
             "ektefelle": {
               "mor": {
-                "person": {
-                  "etternavnvedfoedsel": "kommode",
-                  "fornavn": "brun"
-                }
+                 "etternavnvedfoedsel": "kommode",
+                 "fornavn": "brun"
               },
               "person": {
                 "pin": [
@@ -561,10 +551,8 @@ class P2200Test {
               },
               "type": "ektefelle",
               "far": {
-                "person": {
-                  "fornavn": "grønn",
-                  "etternavnvedfoedsel": "ert"
-                }
+                 "fornavn": "grønn",
+                 "etternavnvedfoedsel": "ert"
               }
             },
             "eessisak": [

@@ -69,16 +69,12 @@
         }
       },
       "far": {
-        "person": {
-          "etternavnvedfoedsel": "2.1 Father birth name",
-          "fornavn": "2.1 Father forename"
-        }
+        "etternavnvedfoedsel": "2.1 Father birth name",
+        "fornavn": "2.1 Father forename"
       },
       "mor": {
-        "person": {
-          "etternavnvedfoedsel": "2.1 Mother birth name",
-          "fornavn": "2.1 Mother forename"
-        }
+        "etternavnvedfoedsel": "2.1 Mother birth name",
+        "fornavn": "2.1 Mother forename"
       },
       "adresse": {
         "gate": "2.2.2 Test street",
@@ -143,16 +139,12 @@
           "doedsdato": "2023-01-02"
         },
         "far": {
-          "person": {
-            "etternavnvedfoedsel": "8.1.1 Father birth name",
-            "fornavn": "8.1.1 Father forename"
-          }
+          "etternavnvedfoedsel": "8.1.1 Father birth name",
+          "fornavn": "8.1.1 Father forename"
         },
         "mor": {
-          "person": {
-            "etternavnvedfoedsel": "8.1.1 Mother birth name",
-            "fornavn": "8.1.1 Mother forename"
-          }
+          "etternavnvedfoedsel": "8.1.1 Mother birth name",
+          "fornavn": "8.1.1 Mother forename"
         },
         "relasjontilbruker": "99",
         "relasjontilbruker43": "99",
@@ -199,16 +191,12 @@
           "doedsdato": "2023-01-02"
         },
         "far": {
-          "person": {
-            "etternavnvedfoedsel": "8.1.1 Father birth name",
-            "fornavn": "8.1.1 Father forename"
-          }
+          "etternavnvedfoedsel": "8.1.1 Father birth name",
+          "fornavn": "8.1.1 Father forename"
         },
         "mor": {
-          "person": {
-            "etternavnvedfoedsel": "8.1.1 Mother birth name",
-            "fornavn": "8.1.1 Mother forename"
-          }
+          "etternavnvedfoedsel": "8.1.1 Mother birth name",
+          "fornavn": "8.1.1 Mother forename"
         },
         "relasjontilbruker": "99",
         "relasjontilbruker43": "99",
@@ -342,16 +330,12 @@
         "bormednypartner": "1"
       },
       "far": {
-        "person": {
-          "etternavnvedfoedsel": "5.1 Father birth name",
-          "fornavn": "5.1 Father forename"
-        }
+        "etternavnvedfoedsel": "5.1 Father birth name",
+        "fornavn": "5.1 Father forename"
       },
       "mor": {
-        "person": {
-          "etternavnvedfoedsel": "5.1 Mother birth name",
-          "fornavn": "5.1 Mother forename"
-        }
+        "etternavnvedfoedsel": "5.1 Mother birth name",
+        "fornavn": "5.1 Mother forename"
       },
       "adresse": {
         "gate": "5.2.3 Test street",

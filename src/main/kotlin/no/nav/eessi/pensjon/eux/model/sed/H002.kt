@@ -32,8 +32,8 @@ data class NavH(
 
 @JsonIgnoreProperties(ignoreUnknown = true)
 data class BrukerH(
-    val mor: Foreldre? = null,
-    val far: Foreldre? = null,
+    val mor: Person? = null,
+    val far: Person? = null,
     val person: Person? = null,
     //@JsonProperty("bruker")
     val adresse: List<Adresse?> = emptyList(),

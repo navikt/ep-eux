@@ -127,16 +127,16 @@ class P2200HelMappetTest {
         assertEquals("NO", navP2200BrukerPersonFoedested?.land, "2.1.8.1.3 nav.bruker.person.foedested.land")
         // 2.1.8.2 father Family Name At Birth (entry 1)
         // Mapping: $nav.bruker.far.person.etternavnvedfoedsel -> P2200.InsuredPerson.PersonIdentification.IfPINNotProvidedForEveryInstitutionPleaseProvide.fatherFamilyNameAtBirth
-        assertEquals("2.1.8.2 Test father Family Name At Birth 1", navP2200Bruker?.far?.person?.etternavnvedfoedsel, "2.1.8.2 nav.bruker.far.person.etternavnvedfoedsel")
+        assertEquals("2.1.8.2 Test father Family Name At Birth 1", navP2200Bruker?.far?.etternavnvedfoedsel, "2.1.8.2 nav.bruker.far.person.etternavnvedfoedsel")
         // 2.1.8.3 forename Father (entry 1)
         // Mapping: $nav.bruker.far.person.fornavn -> P2200.InsuredPerson.PersonIdentification.IfPINNotProvidedForEveryInstitutionPleaseProvide.forenameFather
-        assertEquals("2.1.8.3 Test forename Father 1", navP2200Bruker?.far?.person?.fornavn, "2.1.8.3 nav.bruker.far.person.fornavn")
+        assertEquals("2.1.8.3 Test forename Father 1", navP2200Bruker?.far?.fornavn, "2.1.8.3 nav.bruker.far.person.fornavn")
         // 2.1.8.4 mother Family Name At Birth (entry 1)
         // Mapping: $nav.bruker.mor.person.etternavnvedfoedsel -> P2200.InsuredPerson.PersonIdentification.IfPINNotProvidedForEveryInstitutionPleaseProvide.motherFamilyNameAtBirth
-        assertEquals("2.1.8.4 Test mother Family Name At Birth 1", navP2200Bruker?.mor?.person?.etternavnvedfoedsel, "2.1.8.4 nav.bruker.mor.person.etternavnvedfoedsel")
+        assertEquals("2.1.8.4 Test mother Family Name At Birth 1", navP2200Bruker?.mor?.etternavnvedfoedsel, "2.1.8.4 nav.bruker.mor.person.etternavnvedfoedsel")
         // 2.1.8.5 forename Mother (entry 1)
         // Mapping: $nav.bruker.mor.person.fornavn -> P2200.InsuredPerson.PersonIdentification.IfPINNotProvidedForEveryInstitutionPleaseProvide.forenameMother
-        assertEquals("2.1.8.5 Test forename Mother 1", navP2200Bruker?.mor?.person?.fornavn, "2.1.8.5 nav.bruker.mor.person.fornavn")
+        assertEquals("2.1.8.5 Test forename Mother 1", navP2200Bruker?.mor?.fornavn, "2.1.8.5 nav.bruker.mor.person.fornavn")
         // 2.2.1.1 nationality (entry 1)
         // Mapping: $nav.bruker.person.statsborgerskap[x].land -> P2200.InsuredPerson.AdditionalInformationPerson.AdditionalInformationPerson.nationality.value[x]
         assertEquals("NO", navP2200BrukerPerson?.statsborgerskap?.getOrNull(0)?.land, "2.2.1.1 nav.bruker.person.statsborgerskap.0.land")
@@ -609,16 +609,16 @@ class P2200HelMappetTest {
         assertEquals("NO", navP2200EktefellePersonFoedested?.land, "5.2.8.1.3 nav.ektefelle.person.foedested.land")
         // 5.2.8.2 father Family Name At Birth (entry 1)
         // Mapping: $nav.ektefelle.far.person.etternavnvedfoedsel -> P2200.Spouse.PersonIdentification.IfPINNotProvidedForEveryInstitutionPleaseProvide.fatherFamilyNameAtBirth
-        assertEquals("5.2.8.2 Test father Family Name At Birth 1", navP2200Ektefelle?.far?.person?.etternavnvedfoedsel, "5.2.8.2 nav.ektefelle.far.person.etternavnvedfoedsel")
+        assertEquals("5.2.8.2 Test father Family Name At Birth 1", navP2200Ektefelle?.far?.etternavnvedfoedsel, "5.2.8.2 nav.ektefelle.far.person.etternavnvedfoedsel")
         // 5.2.8.3 forename Father (entry 1)
         // Mapping: $nav.ektefelle.far.person.fornavn -> P2200.Spouse.PersonIdentification.IfPINNotProvidedForEveryInstitutionPleaseProvide.forenameFather
-        assertEquals("5.2.8.3 Test forename Father 1", navP2200Ektefelle?.far?.person?.fornavn, "5.2.8.3 nav.ektefelle.far.person.fornavn")
+        assertEquals("5.2.8.3 Test forename Father 1", navP2200Ektefelle?.far?.fornavn, "5.2.8.3 nav.ektefelle.far.person.fornavn")
         // 5.2.8.4 mother Family Name At Birth (entry 1)
         // Mapping: $nav.ektefelle.mor.person.etternavnvedfoedsel -> P2200.Spouse.PersonIdentification.IfPINNotProvidedForEveryInstitutionPleaseProvide.motherFamilyNameAtBirth
-        assertEquals("5.2.8.4 Test mother Family Name At Birth 1", navP2200Ektefelle?.mor?.person?.etternavnvedfoedsel, "5.2.8.4 nav.ektefelle.mor.person.etternavnvedfoedsel")
+        assertEquals("5.2.8.4 Test mother Family Name At Birth 1", navP2200Ektefelle?.mor?.etternavnvedfoedsel, "5.2.8.4 nav.ektefelle.mor.person.etternavnvedfoedsel")
         // 5.2.8.5 forename Mother (entry 1)
         // Mapping: $nav.ektefelle.mor.person.fornavn -> P2200.Spouse.PersonIdentification.IfPINNotProvidedForEveryInstitutionPleaseProvide.forenameMother
-        assertEquals("5.2.8.5 Test forename Mother 1", navP2200Ektefelle?.mor?.person?.fornavn, "5.2.8.5 nav.ektefelle.mor.person.fornavn")
+        assertEquals("5.2.8.5 Test forename Mother 1", navP2200Ektefelle?.mor?.fornavn, "5.2.8.5 nav.ektefelle.mor.person.fornavn")
         // 5.3.1 nationality (entry 1)
         // Mapping: $nav.ektefelle.person.statsborgerskap[x].land -> P2200.Spouse.AdditionalInformationPerson.nationality.value[x]
         assertEquals("NO", navP2200EktefellePerson?.statsborgerskap?.getOrNull(0)?.land, "5.3.1 nav.ektefelle.person.statsborgerskap.0.land")
@@ -767,28 +767,28 @@ class P2200HelMappetTest {
         assertEquals("SE", navP2200BarnSecondPersonFoedested?.land, "6.1.1.8.1.3 nav.barn.1.person.foedested.land")
         // 6.1.1.8.2 father Family Name At Birth (entry 1)
         // Mapping: $nav.barn[x].far.person.etternavnvedfoedsel -> P2200.Children.Child[x].PersonIdentification.IfPINNotProvidedForEveryInstitutionPleaseProvide.fatherFamilyNameAtBirth
-        assertEquals("6.1.1.8.2 Test father Family Name At Birth 1", navP2200BarnFirst?.far?.person?.etternavnvedfoedsel, "6.1.1.8.2 nav.barn.0.far.person.etternavnvedfoedsel")
+        assertEquals("6.1.1.8.2 Test father Family Name At Birth 1", navP2200BarnFirst?.far?.etternavnvedfoedsel, "6.1.1.8.2 nav.barn.0.far.person.etternavnvedfoedsel")
         // 6.1.1.8.2 father Family Name At Birth (entry 2)
         // Mapping: $nav.barn[x].far.person.etternavnvedfoedsel -> P2200.Children.Child[x].PersonIdentification.IfPINNotProvidedForEveryInstitutionPleaseProvide.fatherFamilyNameAtBirth
-        assertEquals("6.1.1.8.2 Test father Family Name At Birth 2", navP2200BarnSecond?.far?.person?.etternavnvedfoedsel, "6.1.1.8.2 nav.barn.1.far.person.etternavnvedfoedsel")
+        assertEquals("6.1.1.8.2 Test father Family Name At Birth 2", navP2200BarnSecond?.far?.etternavnvedfoedsel, "6.1.1.8.2 nav.barn.1.far.person.etternavnvedfoedsel")
         // 6.1.1.8.3 forename Father (entry 1)
         // Mapping: $nav.barn[x].far.person.fornavn -> P2200.Children.Child[x].PersonIdentification.IfPINNotProvidedForEveryInstitutionPleaseProvide.forenameFather
-        assertEquals("6.1.1.8.3 Test forename Father 1", navP2200BarnFirst?.far?.person?.fornavn, "6.1.1.8.3 nav.barn.0.far.person.fornavn")
+        assertEquals("6.1.1.8.3 Test forename Father 1", navP2200BarnFirst?.far?.fornavn, "6.1.1.8.3 nav.barn.0.far.person.fornavn")
         // 6.1.1.8.3 forename Father (entry 2)
         // Mapping: $nav.barn[x].far.person.fornavn -> P2200.Children.Child[x].PersonIdentification.IfPINNotProvidedForEveryInstitutionPleaseProvide.forenameFather
-        assertEquals("6.1.1.8.3 Test forename Father 2", navP2200BarnSecond?.far?.person?.fornavn, "6.1.1.8.3 nav.barn.1.far.person.fornavn")
+        assertEquals("6.1.1.8.3 Test forename Father 2", navP2200BarnSecond?.far?.fornavn, "6.1.1.8.3 nav.barn.1.far.person.fornavn")
         // 6.1.1.8.4 mother Family Name At Birth (entry 1)
         // Mapping: $nav.barn[x].mor.person.etternavnvedfoedsel -> P2200.Children.Child[x].PersonIdentification.IfPINNotProvidedForEveryInstitutionPleaseProvide.motherFamilyNameAtBirth
-        assertEquals("6.1.1.8.4 Test mother Family Name At Birth 1", navP2200BarnFirst?.mor?.person?.etternavnvedfoedsel, "6.1.1.8.4 nav.barn.0.mor.person.etternavnvedfoedsel")
+        assertEquals("6.1.1.8.4 Test mother Family Name At Birth 1", navP2200BarnFirst?.mor?.etternavnvedfoedsel, "6.1.1.8.4 nav.barn.0.mor.person.etternavnvedfoedsel")
         // 6.1.1.8.4 mother Family Name At Birth (entry 2)
         // Mapping: $nav.barn[x].mor.person.etternavnvedfoedsel -> P2200.Children.Child[x].PersonIdentification.IfPINNotProvidedForEveryInstitutionPleaseProvide.motherFamilyNameAtBirth
-        assertEquals("6.1.1.8.4 Test mother Family Name At Birth 2", navP2200BarnSecond?.mor?.person?.etternavnvedfoedsel, "6.1.1.8.4 nav.barn.1.mor.person.etternavnvedfoedsel")
+        assertEquals("6.1.1.8.4 Test mother Family Name At Birth 2", navP2200BarnSecond?.mor?.etternavnvedfoedsel, "6.1.1.8.4 nav.barn.1.mor.person.etternavnvedfoedsel")
         // 6.1.1.8.5 forename Mother (entry 1)
         // Mapping: $nav.barn[x].mor.person.fornavn -> P2200.Children.Child[x].PersonIdentification.IfPINNotProvidedForEveryInstitutionPleaseProvide.forenameMother
-        assertEquals("6.1.1.8.5 Test forename Mother 1", navP2200BarnFirst?.mor?.person?.fornavn, "6.1.1.8.5 nav.barn.0.mor.person.fornavn")
+        assertEquals("6.1.1.8.5 Test forename Mother 1", navP2200BarnFirst?.mor?.fornavn, "6.1.1.8.5 nav.barn.0.mor.person.fornavn")
         // 6.1.1.8.5 forename Mother (entry 2)
         // Mapping: $nav.barn[x].mor.person.fornavn -> P2200.Children.Child[x].PersonIdentification.IfPINNotProvidedForEveryInstitutionPleaseProvide.forenameMother
-        assertEquals("6.1.1.8.5 Test forename Mother 2", navP2200BarnSecond?.mor?.person?.fornavn, "6.1.1.8.5 nav.barn.1.mor.person.fornavn")
+        assertEquals("6.1.1.8.5 Test forename Mother 2", navP2200BarnSecond?.mor?.fornavn, "6.1.1.8.5 nav.barn.1.mor.person.fornavn")
         // 6.1.2.1 nationality (entry 1)
         // Mapping: $nav.barn[x].person.statsborgerskap[x].land -> P2200.Children.Child[x].AdditionalInformationPerson.nationality.value[x]
         assertEquals("NO", navP2200BarnFirstPerson?.statsborgerskap?.getOrNull(0)?.land, "6.1.2.1 nav.barn.0.person.statsborgerskap.0.land")

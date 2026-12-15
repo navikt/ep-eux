@@ -16,7 +16,7 @@ class P2000HelMappetTest {
 
         val bruker = p2000.nav?.bruker
         val forsikret = p2000.nav?.bruker?.person
-        val brukerMor = p2000.nav?.bruker?.mor?.person
+        val brukerMor = p2000.nav?.bruker?.mor
         val pensjon = p2000.p2000pensjon
 
         val p2000SkipNullJson = p2000.toJsonSkipEmpty()
@@ -65,7 +65,7 @@ class P2000HelMappetTest {
         //2.1.7.1.1. Country
         assertEquals("BG", forsikret?.foedested?.land)
         //2.1.8.2. Father's family name at birth
-        assertEquals("2182FarsEtternavnVedFodsel", bruker?.far?.person?.etternavnvedfoedsel)
+        assertEquals("2182FarsEtternavnVedFodsel", bruker?.far?.etternavnvedfoedsel)
         //2.1.8.3. Forename of father
         assertEquals("2213TidligereFornavn", bruker?.person?.tidligerefornavn)
         //2.1.8.4. Mother's family name at birth
@@ -250,13 +250,13 @@ class P2000HelMappetTest {
         //6.1.1.8.1.3. Country
         assertEquals("IS", p2000.nav?.barn?.firstOrNull()?.person?.foedested?.land)
         //6.1.1.8.2. Father's family name at birth
-        assertEquals("61182FarsEtternavnVedFodsel", p2000.nav?.barn?.firstOrNull()?.far?.person?.etternavnvedfoedsel)
+        assertEquals("61182FarsEtternavnVedFodsel", p2000.nav?.barn?.firstOrNull()?.far?.etternavnvedfoedsel)
         //6.1.1.8.3. Forename of father
-        assertEquals("61183FarsFornavn", p2000.nav?.barn?.firstOrNull()?.far?.person?.fornavn)
+        assertEquals("61183FarsFornavn", p2000.nav?.barn?.firstOrNull()?.far?.fornavn)
         //6.1.1.8.4. Mother's family name at birth
-        assertEquals("61184MorsEtternavnVedFodsel", p2000.nav?.barn?.firstOrNull()?.mor?.person?.etternavnvedfoedsel)
+        assertEquals("61184MorsEtternavnVedFodsel", p2000.nav?.barn?.firstOrNull()?.mor?.etternavnvedfoedsel)
         //6.1.1.8.5. Forename of mother
-        assertEquals("61185MorsFornavn", p2000.nav?.barn?.firstOrNull()?.mor?.person?.fornavn)
+        assertEquals("61185MorsFornavn", p2000.nav?.barn?.firstOrNull()?.mor?.fornavn)
         //6.1.2.1. Nationality
         assertEquals("HU", p2000.nav?.barn?.firstOrNull()?.person?.statsborgerskap?.firstOrNull()?.land)
         //6.1.2.2. Relationship to the insured person (rina enum 01 Own Child)
@@ -341,10 +341,8 @@ class P2000HelMappetTest {
           "nav": {
             "bruker": {
               "mor": {
-                "person": {
-                  "etternavnvedfoedsel": "2184MorsEtternavnVedFodsel",
-                  "fornavn": "2185MorsFornavn"
-                }
+                 "etternavnvedfoedsel": "2184MorsEtternavnVedFodsel",
+                 "fornavn": "2185MorsFornavn"
               },
               "person": {
                 "fornavn": "212Fornavn",
@@ -415,20 +413,16 @@ class P2000HelMappetTest {
                 }
               },
               "far": {
-                "person": {
-                  "fornavn": "2183FarsFornavn",
-                  "etternavnvedfoedsel": "2182FarsEtternavnVedFodsel"
-                }
+                 "fornavn": "2183FarsFornavn",
+                 "etternavnvedfoedsel": "2182FarsEtternavnVedFodsel"
               }
             },
             "barn": [
               {
                 "relasjontilbruker43": "eget_barn",
                 "far": {
-                  "person": {
-                    "etternavnvedfoedsel": "61182FarsEtternavnVedFodsel",
-                    "fornavn": "61183FarsFornavn"
-                  }
+                   "etternavnvedfoedsel": "61182FarsEtternavnVedFodsel",
+                   "fornavn": "61183FarsFornavn"
                 },
                 "person": {
                   "pin": [
@@ -460,10 +454,8 @@ class P2000HelMappetTest {
                 },
                 "opplysningeromannetbarn": "61231OpplysningerOmAnnetBarn",
                 "mor": {
-                  "person": {
-                    "fornavn": "61185MorsFornavn",
-                    "etternavnvedfoedsel": "61184MorsEtternavnVedFodsel"
-                  }
+                   "fornavn": "61185MorsFornavn",
+                   "etternavnvedfoedsel": "61184MorsEtternavnVedFodsel"
                 }
               }
             ],

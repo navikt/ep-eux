@@ -55,15 +55,15 @@ class P2200HelMappetV45Test {
             "\$nav.bruker.person.pin[x].sektor")
         // Mapping (CDM 4.5): $nav.bruker.far.person.etternavnvedfoedsel -> P2200.InsuredPerson.PersonIdentification.IfPINNotProvidedForEveryInstitutionPleaseProvide.fatherFamilyNameAtBirth
         assertEquals("Test 2.1.8.2 1",
-            insured?.far?.person?.etternavnvedfoedsel,
+            insured?.far?.etternavnvedfoedsel,
             "\$nav.bruker.far.person.etternavnvedfoedsel")
         // Mapping (CDM 4.5): $nav.bruker.far.person.fornavn -> P2200.InsuredPerson.PersonIdentification.IfPINNotProvidedForEveryInstitutionPleaseProvide.forenameFather
         assertEquals("Test 2.1.8.3 1",
-            insured?.far?.person?.fornavn,
+            insured?.far?.fornavn,
             "\$nav.bruker.far.person.fornavn")
         // Mapping (CDM 4.5): $nav.bruker.mor.person.fornavn -> P2200.InsuredPerson.PersonIdentification.IfPINNotProvidedForEveryInstitutionPleaseProvide.forenameMother
         assertEquals("Test 2.1.8.5 1",
-            insured?.mor?.person?.fornavn,
+            insured?.mor?.fornavn,
             "\$nav.bruker.mor.person.fornavn")
         // Mapping (CDM 4.5): $nav.bruker.person.foedested.by -> P2200.InsuredPerson.PersonIdentification.IfPINNotProvidedForEveryInstitutionPleaseProvide.PlaceBirth.town
         assertEquals("Test 2.1.8.1.1 1",
@@ -79,7 +79,7 @@ class P2200HelMappetV45Test {
             "\$nav.bruker.person.foedested.land")
         // Mapping (CDM 4.5): $nav.bruker.mor.person.etternavnvedfoedsel -> P2200.InsuredPerson.PersonIdentification.IfPINNotProvidedForEveryInstitutionPleaseProvide.motherFamilyNameAtBirth
         assertEquals("Test 2.1.8.4 1",
-            insured?.mor?.person?.etternavnvedfoedsel,
+            insured?.mor?.etternavnvedfoedsel,
             "\$nav.bruker.mor.person.etternavnvedfoedsel")
         // Mapping (CDM 4.5): $nav.bruker.person.foedselsdato -> P2200.InsuredPerson.PersonIdentification.dateBirth
         assertEquals("2000-04-13",
@@ -240,19 +240,19 @@ class P2200HelMappetV45Test {
             "\$nav.ektefelle.person.foedested.land")
         // Mapping (CDM 4.5): $nav.ektefelle.mor.person.etternavnvedfoedsel -> P2200.Spouse.PersonIdentification.IfPINNotProvidedForEveryInstitutionPleaseProvide.motherFamilyNameAtBirth
         assertEquals("Test 5.2.8.4 1",
-            spouse?.mor?.person?.etternavnvedfoedsel,
+            spouse?.mor?.etternavnvedfoedsel,
             "\$nav.ektefelle.mor.person.etternavnvedfoedsel")
         // Mapping (CDM 4.5): $nav.ektefelle.mor.person.fornavn -> P2200.Spouse.PersonIdentification.IfPINNotProvidedForEveryInstitutionPleaseProvide.forenameMother
         assertEquals("Test 5.2.8.5 1",
-            spouse?.mor?.person?.fornavn,
+            spouse?.mor?.fornavn,
             "\$nav.ektefelle.mor.person.fornavn")
         // Mapping (CDM 4.5): $nav.ektefelle.far.person.fornavn -> P2200.Spouse.PersonIdentification.IfPINNotProvidedForEveryInstitutionPleaseProvide.forenameFather
         assertEquals("Test 5.2.8.3 1",
-            spouse?.far?.person?.fornavn,
+            spouse?.far?.fornavn,
             "\$nav.ektefelle.far.person.fornavn")
         // Mapping (CDM 4.5): $nav.ektefelle.far.person.etternavnvedfoedsel -> P2200.Spouse.PersonIdentification.IfPINNotProvidedForEveryInstitutionPleaseProvide.fatherFamilyNameAtBirth
         assertEquals("Test 5.2.8.2 1",
-            spouse?.far?.person?.etternavnvedfoedsel,
+            spouse?.far?.etternavnvedfoedsel,
             "\$nav.ektefelle.far.person.etternavnvedfoedsel")
         // Mapping (CDM 4.5): $nav.ektefelle.person.etternavn -> P2200.Spouse.PersonIdentification.familyName
         assertEquals("Test 5.2.1 1",
@@ -480,19 +480,19 @@ class P2200HelMappetV45Test {
             "\$nav.barn[x].person.foedested.land")
         // Mapping (CDM 4.5): $nav.barn[x].mor.person.fornavn -> P2200.Children.Child[x].PersonIdentification.IfPINNotProvidedForEveryInstitutionPleaseProvide.forenameMother
         assertEquals(listOf("Test 6.1.1.8.5 1", "Test 6.1.1.8.5 2"),
-            children?.map { item0 -> item0.mor?.person?.fornavn },
+            children?.map { item0 -> item0.mor?.fornavn },
             "\$nav.barn[x].mor.person.fornavn")
         // Mapping (CDM 4.5): $nav.barn[x].far.person.fornavn -> P2200.Children.Child[x].PersonIdentification.IfPINNotProvidedForEveryInstitutionPleaseProvide.forenameFather
         assertEquals(listOf("Test 6.1.1.8.3 1", "Test 6.1.1.8.3 2"),
-            children?.map { item0 -> item0.far?.person?.fornavn },
+            children?.map { item0 -> item0.far?.fornavn },
             "\$nav.barn[x].far.person.fornavn")
         // Mapping (CDM 4.5): $nav.barn[x].mor.person.etternavnvedfoedsel -> P2200.Children.Child[x].PersonIdentification.IfPINNotProvidedForEveryInstitutionPleaseProvide.motherFamilyNameAtBirth
         assertEquals(listOf("Test 6.1.1.8.4 1", "Test 6.1.1.8.4 2"),
-            children?.map { item0 -> item0.mor?.person?.etternavnvedfoedsel },
+            children?.map { item0 -> item0.mor?.etternavnvedfoedsel },
             "\$nav.barn[x].mor.person.etternavnvedfoedsel")
         // Mapping (CDM 4.5): $nav.barn[x].far.person.etternavnvedfoedsel -> P2200.Children.Child[x].PersonIdentification.IfPINNotProvidedForEveryInstitutionPleaseProvide.fatherFamilyNameAtBirth
         assertEquals(listOf("Test 6.1.1.8.2 1", "Test 6.1.1.8.2 2"),
-            children?.map { item0 -> item0.far?.person?.etternavnvedfoedsel },
+            children?.map { item0 -> item0.far?.etternavnvedfoedsel },
             "\$nav.barn[x].far.person.etternavnvedfoedsel")
         // Mapping (CDM 4.5): $nav.barn[x].person.fornavn -> P2200.Children.Child[x].PersonIdentification.forename
         assertEquals(listOf("Test 6.1.1.2 1", "Test 6.1.1.2 2"),

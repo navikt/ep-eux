@@ -2,10 +2,8 @@ package no.nav.eessi.pensjon.eux.model.sed
 
 import no.nav.eessi.pensjon.utils.mapJsonToAny
 import no.nav.eessi.pensjon.utils.toJson
-import no.nav.eessi.pensjon.utils.toJsonSkipEmpty
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Test
-import org.skyscreamer.jsonassert.JSONAssert
 
 class P1200Test {
 
@@ -16,7 +14,7 @@ class P1200Test {
 
         val bruker = p1200.nav?.bruker
         val forsikret = p1200.nav?.bruker?.person
-        val brukerMor = p1200.nav?.bruker?.mor?.person
+        val brukerMor = p1200.nav?.bruker?.mor
 
         val p1200json = p1200.toJson()
 //        JSONAssert.assertEquals(p1200json, p1200Json(), true)
@@ -75,9 +73,9 @@ class P1200Test {
         //2.1.8.1.3. Country
         assertEquals("NO", forsikret?.foedested?.land)
         //2.1.8.2. Father's family name at birth
-        assertEquals("kano", p1200.nav?.bruker?.far?.person?.etternavnvedfoedsel)
+        assertEquals("kano", p1200.nav?.bruker?.far?.etternavnvedfoedsel)
         //2.1.8.3. Forename of father
-        assertEquals("grønn", bruker?.far?.person?.fornavn)
+        assertEquals("grønn", bruker?.far?.fornavn)
         //2.1.8.4. Mother's family name at birth
         assertEquals("kajakk", brukerMor?.etternavnvedfoedsel)
         //2.1.8.5. Forename of mother
@@ -150,13 +148,13 @@ class P1200Test {
         //3.1.8.1.3. Country
         assertEquals("NO", pensjonP1200?.gjenlevende?.person?.foedested?.land)
         //3.1.8.2. Father's family name at birth
-        assertEquals("FAR", pensjonP1200?.gjenlevende?.far?.person?.etternavnvedfoedsel)
+        assertEquals("FAR", pensjonP1200?.gjenlevende?.far?.etternavnvedfoedsel)
         //3.1.8.3. Forename of father
-        assertEquals("FAR", pensjonP1200?.gjenlevende?.far?.person?.fornavn)
+        assertEquals("FAR", pensjonP1200?.gjenlevende?.far?.fornavn)
         //3.1.8.4. Mother's family name at birth
-        assertEquals("MOR", pensjonP1200?.gjenlevende?.mor?.person?.etternavnvedfoedsel)
+        assertEquals("MOR", pensjonP1200?.gjenlevende?.mor?.etternavnvedfoedsel)
         //3.1.8.5. Forename of mother
-        assertEquals("MOR", pensjonP1200?.gjenlevende?.mor?.person?.fornavn)
+        assertEquals("MOR", pensjonP1200?.gjenlevende?.mor?.fornavn)
 
         //3.2.1. Additional information on the person
         //3.2.1.1. Nationality
@@ -248,7 +246,6 @@ class P1200Test {
             } ],
             "bruker" : {
               "mor" : {
-                "person" : {
                   "pin" : null,
                   "pinland" : null,
                   "statsborgerskap" : null,
@@ -266,10 +263,8 @@ class P1200Test {
                   "rolle" : null,
                   "kontakt" : null,
                   "doedsdato" : null
-                }
               },
               "far" : {
-                "person" : {
                   "pin" : null,
                   "pinland" : null,
                   "statsborgerskap" : null,
@@ -287,7 +282,6 @@ class P1200Test {
                   "rolle" : null,
                   "kontakt" : null,
                   "doedsdato" : null
-                }
               },
               "person" : {
                 "pin" : [ {
@@ -398,7 +392,6 @@ class P1200Test {
             "anmodning13000verdi" : "1",
             "gjenlevende" : {
               "mor" : {
-                "person" : {
                   "pin" : null,
                   "pinland" : null,
                   "statsborgerskap" : null,
@@ -416,10 +409,8 @@ class P1200Test {
                   "rolle" : null,
                   "kontakt" : null,
                   "doedsdato" : null
-                }
               },
               "far" : {
-                "person" : {
                   "pin" : null,
                   "pinland" : null,
                   "statsborgerskap" : null,
@@ -437,7 +428,6 @@ class P1200Test {
                   "rolle" : null,
                   "kontakt" : null,
                   "doedsdato" : null
-                }
               },
               "person" : {
                 "pin" : [ {

@@ -44,16 +44,12 @@
         ]
       },
       "mor": {
-        "person": {
-          "fornavn": "2.1.8.5 Test forename Mother 1",
-          "etternavnvedfoedsel": "2.1.8.4 Test mother Family Name At Birth 1"
-        }
+        "fornavn": "2.1.8.5 Test forename Mother 1",
+        "etternavnvedfoedsel": "2.1.8.4 Test mother Family Name At Birth 1"
       },
       "far": {
-        "person": {
-          "fornavn": "2.1.8.3 Test forename Father 1",
-          "etternavnvedfoedsel": "2.1.8.2 Test father Family Name At Birth 1"
-        }
+        "fornavn": "2.1.8.3 Test forename Father 1",
+        "etternavnvedfoedsel": "2.1.8.2 Test father Family Name At Birth 1"
       },
       "adresse": {
         "bygning": "2.2.2.2 Test building Name 1",
@@ -133,16 +129,12 @@
         "fornavnvedfoedsel": "3.1.6 Test Forename at birth 1"
       },
       "far": {
-        "person": {
-          "etternavnvedfoedsel": "3.1.8.2 Test father Family Name At Birth 1",
-          "fornavn": "3.1.8.3 Test forename Father 1"
-        }
+        "etternavnvedfoedsel": "3.1.8.2 Test father Family Name At Birth 1",
+        "fornavn": "3.1.8.3 Test forename Father 1"
       },
       "mor": {
-        "person": {
-          "fornavn": "3.1.8.5 Test forename Mother 1",
-          "etternavnvedfoedsel": "3.1.8.4 Test mother Family Name At Birth 1"
-        }
+        "fornavn": "3.1.8.5 Test forename Mother 1",
+        "etternavnvedfoedsel": "3.1.8.4 Test mother Family Name At Birth 1"
       }
     },
     "samletVedtak": {

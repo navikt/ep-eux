@@ -78,16 +78,12 @@
         }
       },
       "far": {
-        "person": {
-          "etternavnvedfoedsel": "Test 2.1.8.2 1",
-          "fornavn": "Test 2.1.8.3 1"
-        }
+        "etternavnvedfoedsel": "Test 2.1.8.2 1",
+        "fornavn": "Test 2.1.8.3 1"
       },
       "mor": {
-        "person": {
-          "fornavn": "Test 2.1.8.5 1",
-          "etternavnvedfoedsel": "Test 2.1.8.4 1"
-        }
+        "fornavn": "Test 2.1.8.5 1",
+        "etternavnvedfoedsel": "Test 2.1.8.4 1"
       },
       "uforhet": {
         "startDatoPensjon": "2020-04-19",
@@ -176,16 +172,12 @@
         "etternavnvedfoedsel": "Test 5.2.5 1"
       },
       "mor": {
-        "person": {
-          "etternavnvedfoedsel": "Test 5.2.8.4 1",
-          "fornavn": "Test 5.2.8.5 1"
-        }
+        "etternavnvedfoedsel": "Test 5.2.8.4 1",
+        "fornavn": "Test 5.2.8.5 1"
       },
       "far": {
-        "person": {
-          "fornavn": "Test 5.2.8.3 1",
-          "etternavnvedfoedsel": "Test 5.2.8.2 1"
-        }
+        "fornavn": "Test 5.2.8.3 1",
+        "etternavnvedfoedsel": "Test 5.2.8.2 1"
       },
       "type": "ektefelle"
     },
@@ -234,16 +226,12 @@
           "doedsdato": "2020-07-15"
         },
         "mor": {
-          "person": {
-            "fornavn": "Test 6.1.1.8.5 1",
-            "etternavnvedfoedsel": "Test 6.1.1.8.4 1"
-          }
+          "fornavn": "Test 6.1.1.8.5 1",
+          "etternavnvedfoedsel": "Test 6.1.1.8.4 1"
         },
         "far": {
-          "person": {
-            "fornavn": "Test 6.1.1.8.3 1",
-            "etternavnvedfoedsel": "Test 6.1.1.8.2 1"
-          }
+          "fornavn": "Test 6.1.1.8.3 1",
+          "etternavnvedfoedsel": "Test 6.1.1.8.2 1"
         },
         "relasjontilbruker43": "annet_barn",
         "opplysningeromannetbarn": "Test 6.1.2.3.1 1"
@@ -292,16 +280,12 @@
           "doedsdato": "2021-07-15"
         },
         "mor": {
-          "person": {
-            "fornavn": "Test 6.1.1.8.5 2",
-            "etternavnvedfoedsel": "Test 6.1.1.8.4 2"
-          }
+          "fornavn": "Test 6.1.1.8.5 2",
+          "etternavnvedfoedsel": "Test 6.1.1.8.4 2"
         },
         "far": {
-          "person": {
-            "fornavn": "Test 6.1.1.8.3 2",
-            "etternavnvedfoedsel": "Test 6.1.1.8.2 2"
-          }
+          "fornavn": "Test 6.1.1.8.3 2",
+          "etternavnvedfoedsel": "Test 6.1.1.8.2 2"
         },
         "relasjontilbruker43": "eget_barn",
         "opplysningeromannetbarn": "Test 6.1.2.3.1 2"

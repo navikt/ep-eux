@@ -19,14 +19,14 @@ internal class P2000SerdesTest {
         assertThat(pensjon.ytterligeinformasjon).isEqualTo("INFO")
 
         // mor
-        with(requireNotNull(p2000.nav?.bruker?.mor?.person)) {
+        with(requireNotNull(p2000.nav?.bruker?.mor)) {
             assertThat(fornavn).isEqualTo("HANNAMARI-MASK")
             assertThat(pin).first().extracting { it.identifikator }.isEqualTo("20080745894")
             assertThat(doedsdato).isEqualTo("1989-01-28")
         }
 
         // far
-        with(requireNotNull(p2000.nav.bruker.far?.person)) {
+        with(requireNotNull(p2000.nav.bruker.far)) {
             assertThat(fornavn).isEqualTo("CHRISSI-MASK")
             assertThat(pin).first().extracting { it.identifikator }.isEqualTo("14030746512")
             assertThat(etternavnvedfoedsel).isEqualTo("GRANGUIST")
