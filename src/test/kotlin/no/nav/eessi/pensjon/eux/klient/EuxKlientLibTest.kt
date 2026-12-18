@@ -30,6 +30,19 @@ class EuxKlientLibTest {
     }
 
     @Test
+    fun `hentBuc og hentSed med domene nav skal legge til domene som query param`() {
+        val bucJson = javaClass.getResource("/buc/exampleBuc.json")!!.readText()
+        every { mockTemplate.getForObject(eq("/buc/111?domene=nav"), eq(String::class.java)) } returns bucJson
+        every { mockTemplate.getForObject(eq("/buc/111/sed/222?domene=nav"), eq(String::class.java)) } returns SED(SedType.P2000).toJson()
+
+        euxKlientLib.hentBuc("111", EuxKlientLib.DOMENE_NAV)
+        euxKlientLib.hentSed<SED>("111", "222", EuxKlientLib.DOMENE_NAV)
+
+        verify { mockTemplate.getForObject("/buc/111?domene=nav", String::class.java) }
+        verify { mockTemplate.getForObject("/buc/111/sed/222?domene=nav", String::class.java) }
+    }
+
+    @Test
     fun `hentSedMetadata skal returnere oversikt over metadata for sed`() {
         val rinasakId = "1453391"
         val dokumentId = "a38a5116a005436f83f71523db0a17f2"

@@ -6,5 +6,6 @@ open class Organisation(
     val acronym: String? = null,
     val countryCode: String? = null,
     val name: String? = null,
-    val id: String? = null
+    val id: String? = null,
+    val landkode: String? = null // ISO3, only present when fetched with domene=nav
 )

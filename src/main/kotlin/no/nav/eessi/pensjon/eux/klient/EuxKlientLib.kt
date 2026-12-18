@@ -34,30 +34,30 @@ open class EuxKlientLib(private val euxRestTemplate: RestTemplate, override var 
 
     private val logger: Logger by lazy { LoggerFactory.getLogger(EuxKlientLib::class.java) }
 
-    fun hentSedJson(rinaSakId: String, dokumentId: String, skipError: List<HttpStatus>? = emptyList()): String? {
+    fun hentSedJson(rinaSakId: String, dokumentId: String, skipError: List<HttpStatus>? = emptyList(), domene: String? = null): String? {
         logger.info("Henter SED for rinaSakId: $rinaSakId , dokumentId: $dokumentId")
         return retryHelper(
-            func = { euxRestTemplate.getForObject("/buc/$rinaSakId/sed/$dokumentId", String::class.java) },
+            func = { euxRestTemplate.getForObject(medDomene("/buc/$rinaSakId/sed/$dokumentId", domene), String::class.java) },
             maxAttempts = 3,
             skipError = skipError
         )
     }
 
-    inline fun <reified T : SED> hentSed (rinaSakId: String, dokumentId: String): T? {
-        return hentSedJson(rinaSakId, dokumentId)?.let { mapJsonToAny(it) }
+    inline fun <reified T : SED> hentSed (rinaSakId: String, dokumentId: String, domene: String? = null): T? {
+        return hentSedJson(rinaSakId, dokumentId, domene = domene)?.let { mapJsonToAny(it) }
     }
 
-    fun hentBucJson(rinaSakId: String, skipError: List<HttpStatus>? = emptyList()): String?{
+    fun hentBucJson(rinaSakId: String, skipError: List<HttpStatus>? = emptyList(), domene: String? = null): String?{
         logger.info("Henter BUC (RinaSakId: $rinaSakId)")
 
         return retryHelper(
-            func = { euxRestTemplate.getForObject("/buc/$rinaSakId", String::class.java)},
+            func = { euxRestTemplate.getForObject(medDomene("/buc/$rinaSakId", domene), String::class.java)},
             maxAttempts = 3,
             skipError = skipError
         )
     }
-    fun hentBuc(rinaSakId: String): Buc? {
-        return hentBucJson(rinaSakId)?.let { mapJsonToAny(it) }
+    fun hentBuc(rinaSakId: String, domene: String? = null): Buc? {
+        return hentBucJson(rinaSakId, domene = domene)?.let { mapJsonToAny(it) }
     }
 
     fun hentSedMetadata(rinasakId: String, dokumentId: String, euxSystemRestTemplate: RestTemplate): SedMetadata? {
@@ -167,11 +167,11 @@ open class EuxKlientLib(private val euxRestTemplate: RestTemplate, override var 
         return url.replace(rinaCallid, "").also { logger.info("Url til Rina: $it") }
     }
 
-    fun getSedOnBucByDocumentIdNotAsSystemUser(euxCaseId: String, documentId: String, skipError: List<HttpStatus>? = emptyList()): String =
-        getSedOnBucByDocumentId(euxCaseId, documentId, euxRestTemplate, skipError)
+    fun getSedOnBucByDocumentIdNotAsSystemUser(euxCaseId: String, documentId: String, skipError: List<HttpStatus>? = emptyList(), domene: String? = null): String =
+        getSedOnBucByDocumentId(euxCaseId, documentId, euxRestTemplate, skipError, domene)
 
-    protected fun getSedOnBucByDocumentId(euxCaseId: String, documentId: String, restTemplate: RestTemplate, skipError: List<HttpStatus>? = emptyList()): String {
-        val path = "/buc/$euxCaseId/sed/$documentId"
+    protected fun getSedOnBucByDocumentId(euxCaseId: String, documentId: String, restTemplate: RestTemplate, skipError: List<HttpStatus>? = emptyList(), domene: String? = null): String {
+        val path = medDomene("/buc/$euxCaseId/sed/$documentId", domene)
 
         val response = retryHelper(
             func = { restTemplate.exchange(path,HttpMethod.GET,null, String::class.java) },
@@ -184,8 +184,8 @@ open class EuxKlientLib(private val euxRestTemplate: RestTemplate, override var 
         }
     }
 
-    fun getBucJsonAsNavIdent(euxCaseId: String): String?  = getBucJson(euxCaseId, euxRestTemplate).also { logBucJsonResult(euxCaseId, it, "getBucJsonAsNavIdent") }
-    fun getBucJsonAsSystemuser(euxCaseId: String, restTemplate: RestTemplate): String? = getBucJson(euxCaseId, restTemplate).also { logBucJsonResult(euxCaseId, it, "getBucJsonAsSystemuser")}
+    fun getBucJsonAsNavIdent(euxCaseId: String, domene: String? = null): String?  = getBucJson(euxCaseId, euxRestTemplate, domene).also { logBucJsonResult(euxCaseId, it, "getBucJsonAsNavIdent") }
+    fun getBucJsonAsSystemuser(euxCaseId: String, restTemplate: RestTemplate, domene: String? = null): String? = getBucJson(euxCaseId, restTemplate, domene).also { logBucJsonResult(euxCaseId, it, "getBucJsonAsSystemuser")}
 
     fun logBucJsonResult(euxCaseId: String, bucJson: String?, metode: String) {
         if (bucJson == null) {
@@ -195,8 +195,8 @@ open class EuxKlientLib(private val euxRestTemplate: RestTemplate, override var 
         }
     }
 
-    private fun getBucJson(euxCaseId: String, restTemplate: RestTemplate): String? {
-        val path = "/buc/$euxCaseId"
+    private fun getBucJson(euxCaseId: String, restTemplate: RestTemplate, domene: String? = null): String? {
+        val path = medDomene("/buc/$euxCaseId", domene)
         logger.info("getBucJsonWithRest prøver å kontakte EUX $path")
 
         val response =  restTemplate.exchange(path, HttpMethod.GET, null, String::class.java)
@@ -233,8 +233,8 @@ open class EuxKlientLib(private val euxRestTemplate: RestTemplate, override var 
     /**
      * List all institutions connected to RINA.
      */
-    fun getInstitutions(bucType: String, landkode: String? = ""): List<InstitusjonDetalj> {
-        val url = "/institusjoner?BuCType=$bucType&LandKode=${landkode ?: ""}"
+    fun getInstitutions(bucType: String, landkode: String? = "", domene: String? = null): List<InstitusjonDetalj> {
+        val url = "/institusjoner?BuCType=$bucType&LandKode=${landkode ?: ""}" + (domene?.let { "&domene=$it" } ?: "")
 
         val responseInstitution = euxRestTemplate.exchange(url, HttpMethod.GET, null, String::class.java)
 
@@ -291,6 +291,12 @@ open class EuxKlientLib(private val euxRestTemplate: RestTemplate, override var 
             throw IkkeFunnetException("Fant ikke noen euxCaseId på bucType: H_BUC_07")
         }
     }
+
+    /**
+     * Appends `domene` as query param. With [DOMENE_NAV] eux-rina-api adds ISO3 `landkode` next to every ISO2 `land`
+     * in SEDs, and ISO3 `landkode` on organisations in BUCs.
+     */
+    fun medDomene(path: String, domene: String?): String = domene?.let { "$path?domene=$it" } ?: path
 
     private fun correlationId() = MDC.get("x_request_id") ?: UUID.randomUUID().toString()
 
@@ -450,6 +456,7 @@ open class EuxKlientLib(private val euxRestTemplate: RestTemplate, override var 
     }
 
     companion object {
+        const val DOMENE_NAV = "nav"
 
         fun getRinasakerUri(url: String, fnr: String? = null, euxCaseId: String? = null): UriComponents {
             require(!(fnr == null && euxCaseId == null)) {
