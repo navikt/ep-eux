@@ -1,5 +1,7 @@
 package no.nav.eessi.pensjon.eux.model.sed
 
+import com.fasterxml.jackson.annotation.JsonInclude
+
 data class Landspesifikk (
         val norge: Norge? = null
 )
@@ -166,7 +168,9 @@ data class Institusjonsopphold (
         val personNummer: String? = null,
         val sektor: String? = null,
         val institusjon: Institusjon? = null,
-        val belop: List<Belop>? = null
+        val belop: List<Belop>? = null,
+        @get:JsonInclude(JsonInclude.Include.NON_NULL)
+        val landkode: String? = null // ISO3; eux-rina-api converts it to land (ISO2) on write
 )
 
 data class InntektsgivendeArbeid (

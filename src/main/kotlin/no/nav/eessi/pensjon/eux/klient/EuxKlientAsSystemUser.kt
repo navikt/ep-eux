@@ -10,9 +10,9 @@ import org.springframework.web.util.UriComponents
  */
 class EuxKlientAsSystemUser( val euxRestTemplate: RestTemplate, private val euxSystemRestTemplate: RestTemplate, overrideWaitTimes: Long = 5000L) : EuxKlientLib(euxRestTemplate, overrideWaitTimes){
 
-    fun getBucJsonAsSystemuser(euxCaseId: String): String? = getBucJsonAsSystemuser(euxCaseId, euxSystemRestTemplate)
-    fun getSedOnBucByDocumentIdAsSystemuser(euxCaseId: String, documentId: String, skipError: List<HttpStatus> = emptyList()): String =
-        getSedOnBucByDocumentId(euxCaseId, documentId, euxSystemRestTemplate, skipError)
+    fun getBucJsonAsSystemuser(euxCaseId: String, domene: String? = null): String? = getBucJsonAsSystemuser(euxCaseId, euxSystemRestTemplate, domene)
+    fun getSedOnBucByDocumentIdAsSystemuser(euxCaseId: String, documentId: String, skipError: List<HttpStatus> = emptyList(), domene: String? = null): String =
+        getSedOnBucByDocumentId(euxCaseId, documentId, euxSystemRestTemplate, skipError, domene)
 
     fun getMetaDataAsSystemuser(euxCaseId: String, documentId: String, skipError: List<HttpStatus> = emptyList()): SedMetadata?  =
         hentSedMetadata(euxCaseId, documentId, euxSystemRestTemplate)
